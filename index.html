@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vertex Powersports — Built for every terrain</title>
+<link rel="icon" type="image/svg+xml" href="https://appolo-atvs.myshopify.com/cdn/shop/files/vertex-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800;900&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="https://appolo-atvs.myshopify.com/cdn/shop/files/Rectangle_27.png?width=2000">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --bg:#FFFFFF;--surface:#F4F5F7;--surface-2:#ECEEF1;
+  --ink:#0E0F12;--ink-body:#2A2C31;--muted:#8E8E8E;--line:#E2E4E8;
+  --red:#E4002B;--red-600:#C40026;--blue:#1E40AF;--blue-500:#2563EB;
+  --green:#1F9D55;--dark:#0B0B0D;--on-dark:#F5F6F7;
+  --step--1:clamp(0.78rem,0.75rem + 0.15vw,0.9rem);
+  --step-0:clamp(1rem,0.96rem + 0.2vw,1.125rem);
+  --step-1:clamp(1.2rem,1.08rem + 0.5vw,1.5rem);
+  --step-2:clamp(1.5rem,1.25rem + 1.1vw,2.25rem);
+  --step-3:clamp(1.9rem,1.5rem + 1.7vw,3rem);
+  --step-4:clamp(2.5rem,1.9rem + 2.8vw,4.4rem);
+  --step-5:clamp(3rem,2rem + 5vw,6.75rem);
+  --sans:"Barlow",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  --display:"Saira Condensed","Barlow",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --maxw:1280px;--gut:clamp(1.15rem,4vw,3rem);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --ease-io:cubic-bezier(.65,.05,.36,1);
+}
+/* ============ RESET ============ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);color:var(--ink-body);background:var(--bg);font-size:var(--step-0);line-height:1.6;font-weight:400;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+ul{list-style:none}
+h1,h2,h3,h4{font-family:var(--display);color:var(--ink);line-height:.94;letter-spacing:.005em;font-weight:800;text-wrap:balance}
+h1,h2{text-transform:uppercase}
+p{text-wrap:pretty}
+:focus-visible{outline:2.5px solid var(--red);outline-offset:3px;border-radius:3px}
+::selection{background:var(--red);color:#fff}
+/* ============ LAYOUT PRIMITIVES ============ */
+.wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gut)}
+.section{padding-block:clamp(3rem,6vw,5.25rem)}
+.eyebrow{font-family:var(--mono);font-size:var(--step--1);text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:500;display:inline-flex;align-items:center;gap:.6rem}
+.eyebrow .num{color:var(--red)}
+.section-head{margin-bottom:.4rem}
+.section-head h2{font-size:var(--step-4);max-width:16ch}
+.hl{color:var(--red)}
+.lead{font-size:var(--step-1);color:var(--ink-body);font-weight:400;max-width:52ch}
+.skip{position:absolute;left:-999px;top:0;z-index:9999;background:var(--ink);color:#fff;padding:.75rem 1.25rem;border-radius:0 0 8px 0}
+.skip:focus{left:0}
+/* ============ VELOCITY-LINE MOTIF ============ */
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,var(--red),var(--red-600));z-index:900}
+.divider{position:relative;height:0}
+.divider::before{content:"";position:absolute;left:var(--gut);right:var(--gut);top:0;height:2px;background:linear-gradient(90deg,transparent,var(--red) 20%,var(--red) 80%,transparent);transform:rotate(-1.6deg);opacity:.55}
+/* ============ CURSOR ============ */
+.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;border-radius:50%;pointer-events:none;z-index:999;mix-blend-mode:normal;translate:-50% -50%}
+.cursor-dot{width:6px;height:6px;background:var(--red)}
+.cursor-ring{width:34px;height:34px;border:1.5px solid rgba(14,15,18,.35);transition:width .25s var(--ease-out),height .25s var(--ease-out),border-color .25s,background .25s}
+body.cursor-active .cursor-ring{width:52px;height:52px;border-color:var(--red);background:rgba(228,0,43,.08)}
+@media (hover:none),(pointer:coarse){.cursor-dot,.cursor-ring{display:none}}
+/* ============ BUTTONS ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;font-family:var(--sans);font-weight:600;font-size:var(--step-0);padding:.85rem 1.5rem;min-height:48px;border-radius:9px;transition:transform .3s var(--ease-out),background .25s,color .25s,box-shadow .3s;position:relative;white-space:nowrap}
+.btn svg{width:1.05em;height:1.05em;transition:transform .3s var(--ease-out)}
+.btn-primary{background:var(--red);color:#fff;box-shadow:0 6px 20px -8px rgba(228,0,43,.55)}
+.btn-primary:hover{background:var(--red-600);box-shadow:0 12px 28px -8px rgba(228,0,43,.6)}
+.btn-primary:hover svg{transform:translateX(4px)}
+.btn-ghost{border:1.5px solid var(--line);color:var(--ink)}
+.btn-ghost:hover{background:var(--surface);border-color:var(--ink)}
+.btn-ghost.on-dark{border-color:rgba(255,255,255,.35);color:var(--on-dark)}
+.btn-ghost.on-dark:hover{background:rgba(255,255,255,.1);border-color:#fff}
+.arrow-link{display:inline-flex;align-items:center;gap:.45rem;font-weight:600;color:var(--ink);font-size:var(--step-0);position:relative}
+.arrow-link::after{content:"";position:absolute;left:0;bottom:-3px;height:2px;width:0;background:var(--red);transition:width .3s var(--ease-out)}
+.arrow-link:hover::after{width:100%}
+.arrow-link svg{width:1.05em;height:1.05em;transition:transform .3s var(--ease-out)}
+.arrow-link:hover svg{transform:translateX(4px)}
+.arrow-link.on-dark{color:var(--on-dark)}
+/* ============ MEDIA / FALLBACK ============ */
+.media{position:relative;aspect-ratio:var(--ar,4/3);overflow:hidden;border-radius:12px;background:linear-gradient(135deg,#111 0%,#2a2c31 60%,#3a0a12 100%)}
+.media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s var(--ease-out)}
+.media--fallback::after{content:attr(data-fallback);position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;font-size:.8rem;padding:1rem;text-align:center}
+.media__img--failed{opacity:0}
+/* ============ CHIPS / BADGES ============ */
+.chip{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--mono);font-size:.68rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:.3rem .6rem;border-radius:6px;line-height:1}
+.chip-ca{background:var(--green);color:#fff}
+.chip-carb{background:rgba(30,64,175,.1);color:var(--blue);border:1px solid rgba(30,64,175,.25)}
+.chip-dot{background:rgba(11,11,13,.85);color:#fff}
+.chip-efi{background:var(--ink);color:#fff}
+.stock{display:inline-flex;align-items:center;gap:.45rem;font-size:var(--step--1);font-weight:500;color:var(--ink-body)}
+.stock .dot{width:8px;height:8px;border-radius:50%;flex:none}
+.stock.in .dot{background:var(--green)}
+.stock.low .dot{background:#E8A100}
+.stock.low{color:#8a6400}
+/* ============ SPEC TOKENS (cards) ============ */
+.spec-tokens{display:flex;gap:1.4rem}
+.spec-token .k{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:.15rem}
+.spec-token .v{font-family:var(--display);font-weight:700;color:var(--ink);font-size:1.4rem;line-height:1}
+.spec-token .v small{font-size:.5em;font-family:var(--mono);color:var(--muted);font-weight:500;margin-left:.15em}
+/* ============ PRODUCT CARD ============ */
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .4s var(--ease-out),box-shadow .4s var(--ease-out),border-color .3s}
+.card .media{border-radius:0;--ar:4/3}
+.card:hover{transform:translateY(-6px);box-shadow:0 24px 50px -22px rgba(14,15,18,.28);border-color:#d3d6db}
+.card:hover .media img{transform:scale(1.045)}
+.card-badges{position:absolute;top:.7rem;left:.7rem;display:flex;gap:.4rem;flex-wrap:wrap;z-index:2}
+.card-body{padding:1.15rem 1.15rem 1.3rem;display:flex;flex-direction:column;gap:.85rem;flex:1}
+.card-title{font-family:var(--display);font-weight:700;font-size:1.45rem;color:var(--ink);letter-spacing:.01em;text-transform:uppercase}
+.card-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:.3rem;min-height:46px}
+.price{font-family:var(--mono);font-weight:700;font-size:1.05rem;color:var(--ink);letter-spacing:-0.01em;display:inline-flex;align-items:baseline;gap:.45rem;flex-wrap:wrap;white-space:nowrap}
+.price .was{font-family:var(--mono);font-weight:400;font-size:.78em;color:var(--muted);text-decoration:line-through}
+.price.sale{color:var(--red)}
+.qadd{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);display:grid;place-items:center;transition:.25s;flex:none}
+.qadd:hover{background:var(--red);border-color:var(--red);color:#fff}
+.qadd svg{width:20px;height:20px}
+/* ============ HEADER ============ */
+.header{position:fixed;top:0;left:0;right:0;z-index:800;background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line);transition:transform .4s var(--ease-out),background .3s,box-shadow .3s,padding .3s}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding-block:1.1rem;transition:padding .3s}
+.header.scrolled{background:rgba(255,255,255,.95);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line),0 8px 24px -18px rgba(0,0,0,.3)}
+.header.scrolled .header-inner{padding-block:.65rem}
+.header.hide{transform:translateY(-100%)}
+.logo{display:flex;align-items:center;height:34px;flex:none}
+.logo img{height:100%;width:auto}
+.logo .logo-fallback{font-family:var(--display);font-weight:900;font-size:1.35rem;letter-spacing:-0.02em;color:var(--ink);font-style:italic}
+.logo .logo-fallback .hl{color:var(--red)}
+.header:not(.scrolled) .logo .logo-fallback{color:var(--ink)}
+.nav{display:flex;gap:.35rem;align-items:center}
+.nav-item>button,.nav-item>a{display:inline-flex;align-items:center;gap:.35rem;padding:.55rem .8rem;font-weight:500;font-size:.95rem;color:var(--ink);position:relative;border-radius:8px;transition:color .2s;white-space:nowrap}
+.nav-item>button::after{content:"";position:absolute;left:.8rem;right:.8rem;bottom:.35rem;height:2px;background:var(--red);transform:scaleX(0);transform-origin:0;transition:transform .3s var(--ease-out)}
+.nav-item:hover>button::after,.nav-item.open>button::after{transform:scaleX(1)}
+.nav-item .caret{width:14px;height:14px;transition:transform .3s}
+.nav-item.open .caret{transform:rotate(180deg)}
+.utils{display:flex;align-items:center;gap:.35rem}
+.utils button{width:44px;height:44px;border-radius:9px;display:grid;place-items:center;color:var(--ink);transition:background .2s}
+.utils button:hover{background:var(--surface)}
+.utils svg{width:22px;height:22px}
+.cart-btn{position:relative}
+.cart-count{position:absolute;top:5px;right:5px;background:var(--red);color:#fff;font-family:var(--mono);font-size:.6rem;font-weight:700;min-width:16px;height:16px;border-radius:8px;display:grid;place-items:center;padding:0 3px;transition:transform .3s var(--ease-out)}
+.cart-count.bump{transform:scale(1.5)}
+.header .btn-primary{padding:.6rem 1.1rem;min-height:40px}
+.hamburger{display:none}
+/* MEGA MENU */
+.mega{position:absolute;top:100%;left:0;right:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(0,0,0,.3);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .3s var(--ease-out),transform .3s var(--ease-out),visibility .3s}
+.nav-item.open .mega{opacity:1;visibility:visible;transform:translateY(0)}
+.mega-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;padding:2.2rem var(--gut)}
+.mega-col h4{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:1rem}
+.mega-col a{display:block;padding:.4rem 0;font-weight:500;color:var(--ink-body);transition:color .2s,transform .2s}
+.mega-col a:hover{color:var(--red);transform:translateX(4px)}
+.mega-feat{grid-column:span 1}
+.mega-feat .media{--ar:4/3;margin-bottom:.7rem}
+.mega-feat .feat-name{font-family:var(--display);font-weight:700;color:var(--ink);font-size:1.05rem}
+.mega-feat.link:hover .media img{transform:scale(1.05)}
+/* MOBILE NAV */
+.msheet{position:fixed;inset:0;z-index:850;background:#fff;transform:translateX(100%);transition:transform .45s var(--ease-io);display:flex;flex-direction:column;overflow-y:auto;visibility:hidden}
+.msheet.open{transform:translateX(0);visibility:visible}
+.msheet-top{display:flex;align-items:center;justify-content:space-between;padding:1.1rem var(--gut);border-bottom:1px solid var(--line)}
+.msheet-nav{padding:1rem var(--gut) 2rem}
+.macc{border-bottom:1px solid var(--line)}
+.macc>button{width:100%;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 0;font-family:var(--display);font-weight:700;font-size:1.3rem;color:var(--ink)}
+.macc>button .caret{width:20px;height:20px;transition:transform .3s}
+.macc.open>button .caret{transform:rotate(180deg)}
+.macc-panel{max-height:0;overflow:hidden;transition:max-height .4s var(--ease-io)}
+.macc-panel a{display:block;padding:.6rem 0 .6rem 1rem;color:var(--ink-body);font-weight:500}
+.msheet .btn-primary{margin:1.5rem var(--gut)}
+/* ============ HERO ============ */
+.hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;overflow:hidden}
+.hero-media{position:absolute;inset:0;z-index:0}
+.hero-media img{width:100%;height:120%;object-fit:cover}
+.hero-scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(8,8,10,.88) 0%,rgba(8,8,10,.6) 35%,rgba(8,8,10,.15) 70%,transparent 100%),linear-gradient(0deg,rgba(8,8,10,.7),transparent 45%)}
+.hero-inner{position:relative;z-index:2;padding-block:0 clamp(3rem,7vw,6rem);padding-top:clamp(7rem,14vw,10rem)}
+.hero-eyebrow{color:rgba(255,255,255,.75)}
+.hero h1{color:#fff;font-weight:900;font-size:var(--step-5);line-height:.95;max-width:16ch;margin:1.3rem 0}
+.hero-sub{color:var(--on-dark);font-size:var(--step-1);max-width:46ch;font-weight:400;opacity:.92}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem}
+.hero-ribbon{display:flex;gap:2rem;flex-wrap:wrap;margin-top:clamp(1.8rem,3.5vw,2.8rem);padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.18)}
+.hero-ribbon span{font-family:var(--mono);font-size:var(--step--1);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.82)}
+.hero-ribbon b{color:var(--red);font-weight:700}
+.scroll-cue{position:absolute;bottom:1.5rem;left:50%;translate:-50% 0;z-index:2;display:flex;flex-direction:column;align-items:center;gap:.5rem;color:rgba(255,255,255,.7);font-family:var(--mono);font-size:.62rem;letter-spacing:.15em;text-transform:uppercase}
+.scroll-cue .line{width:1px;height:34px;background:rgba(255,255,255,.5);position:relative;overflow:hidden}
+.scroll-cue .line::after{content:"";position:absolute;top:-100%;left:0;width:100%;height:60%;background:var(--red);animation:cueDrop 1.8s var(--ease-io) infinite}
+@keyframes cueDrop{0%{top:-60%}100%{top:100%}}
+/* reveal masks */
+.rmask{overflow:hidden;display:inline-block;vertical-align:bottom}
+.rline{display:inline-block;will-change:transform}
+.fade-up{opacity:0;transform:translateY(28px)}
+/* ============ MARQUEE ============ */
+.marq-band{background:var(--surface);border-block:1px solid var(--line);padding-block:1.6rem;display:flex;align-items:center;gap:2rem;overflow:hidden}
+.marq-label{flex:none;padding-left:var(--gut);white-space:nowrap}
+.marq-mask{overflow:hidden;flex:1;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marq-track{display:flex;gap:4rem;width:max-content;animation:marq 32s linear infinite}
+.marq-band:hover .marq-track{animation-play-state:paused}
+.marq-track img{height:38px;width:auto;object-fit:contain;filter:grayscale(1);opacity:.6;transition:.3s}
+.marq-track img:hover{filter:grayscale(0);opacity:1}
+@keyframes marq{to{transform:translateX(-50%)}}
+/* ============ CATEGORY GRID ============ */
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.8rem}
+.cat-tile{position:relative;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);transition:transform .35s var(--ease-out),box-shadow .35s var(--ease-out),border-color .3s}
+.cat-tile:hover{transform:translateY(-5px);box-shadow:0 24px 50px -22px rgba(14,15,18,.25);border-color:#d3d6db}
+.cat-tile .media{position:relative;flex:none;aspect-ratio:16/10;border-radius:0;--ar:auto}
+.cat-tile .media img{height:100%}
+.cat-tile:hover .media img{transform:scale(1.05)}
+.cat-tile-body{padding:1rem 1.25rem;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:1rem;border-top:1px solid var(--line)}
+.cat-tile h3{color:var(--ink);font-size:1.15rem;text-transform:uppercase;letter-spacing:.02em}
+.cat-tile .go{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;transition:.3s;flex:none;color:var(--ink)}
+.cat-tile:hover .go{background:var(--red);border-color:var(--red);color:#fff;transform:translateX(3px)}
+.cat-tile .go svg{width:18px;height:18px}
+.cat-tile.big,.cat-tile.wide{grid-column:auto;grid-row:auto}
+.cat-tile.wide .media{background:var(--surface)}
+.cat-tile.wide .media img{object-fit:contain;padding:.8rem}
+/* ============ TABS (by rider) ============ */
+.rider{background:var(--surface)}
+.rider-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem 3rem;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.tabs-bar{display:flex;gap:.5rem;position:relative;border-bottom:1px solid var(--line);margin-top:2rem;overflow-x:auto}
+.rider-head .tabs-bar{border-bottom:none;margin-top:0;flex:none}
+.rider-head .section-head h2{margin-bottom:1.2rem}
+.tab-btn{padding:.9rem 1.2rem;font-family:var(--display);font-weight:700;font-size:1.35rem;text-transform:uppercase;letter-spacing:.02em;color:var(--muted);position:relative;white-space:nowrap;transition:color .25s}
+.tab-btn[aria-selected="true"]{color:var(--ink)}
+.tabs-ind{position:absolute;bottom:-1px;height:3px;background:var(--red);transition:transform .4s var(--ease-out),width .4s var(--ease-out);border-radius:2px}
+.tab-panel{display:none;padding-top:2.2rem}
+.tab-panel.active{display:block}
+.tab-lead{margin-bottom:1.8rem;max-width:50ch;color:var(--ink-body)}
+.cards-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+/* ============ CAROUSEL ============ */
+.carousel{margin-top:1.8rem;position:relative}
+.carousel-track{display:flex;gap:1.4rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1rem;scrollbar-width:thin;cursor:grab}
+.carousel-track.dragging{cursor:grabbing;scroll-snap-type:none}
+.carousel-track::-webkit-scrollbar{height:6px}
+.carousel-track::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+.carousel-track>.card{flex:1 0 clamp(280px,30%,340px);scroll-snap-align:start}
+/* clickable HAWK card */
+.card.live{border:2px solid var(--red);box-shadow:0 10px 30px -14px rgba(228,0,43,.4)}
+.card.live:hover{box-shadow:0 26px 60px -20px rgba(228,0,43,.55)}
+.live-chip{position:absolute;top:.7rem;right:.7rem;z-index:3;background:var(--red);color:#fff;font-family:var(--mono);font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.4rem .6rem;border-radius:6px;display:inline-flex;align-items:center;gap:.35rem}
+.card.live .live-bar{position:absolute;left:0;right:0;bottom:0;background:var(--red);color:#fff;font-weight:600;padding:.75rem;text-align:center;display:flex;align-items:center;justify-content:center;gap:.5rem;transform:translateY(100%);transition:transform .35s var(--ease-out);z-index:3}
+.card.live:hover .live-bar{transform:translateY(0)}
+.card.live .media::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 0 rgba(228,0,43,0);transition:.35s;z-index:1;pointer-events:none}
+.card.live:hover .media::after{box-shadow:inset 0 0 40px -6px rgba(228,0,43,.5)}
+@media (prefers-reduced-motion:no-preference){.card.live{animation:liveGlow 3.5s ease-in-out infinite}}
+@keyframes liveGlow{0%,100%{box-shadow:0 10px 30px -14px rgba(228,0,43,.4)}50%{box-shadow:0 10px 34px -10px rgba(228,0,43,.7)}}
+/* one-time hint toast */
+.hint{position:fixed;z-index:870;background:var(--ink);color:#fff;padding:.9rem 1.1rem;border-radius:12px;max-width:290px;box-shadow:0 20px 50px -18px rgba(0,0,0,.5);display:flex;gap:.75rem;align-items:flex-start;opacity:0;transform:translateY(12px);transition:opacity .4s,transform .4s;pointer-events:none}
+.hint.show{opacity:1;transform:translateY(0);pointer-events:auto}
+.hint .tip{font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--red);display:block;margin-bottom:.25rem}
+.hint p{font-size:.9rem;color:#fff;line-height:1.4}
+.hint button{color:rgba(255,255,255,.6);flex:none}
+.hint::after{content:"";position:absolute;bottom:-7px;right:40px;width:14px;height:14px;background:var(--ink);transform:rotate(45deg)}
+/* ============ CART TO GARAGE ============ */
+.ctg{background:var(--dark);color:var(--on-dark);position:relative;overflow:hidden}
+.ctg .ctg-bg{position:absolute;inset:0;opacity:.12;z-index:0}
+.ctg .ctg-bg img{width:100%;height:100%;object-fit:cover}
+.ctg .wrap{position:relative;z-index:1}
+.ctg .eyebrow{color:rgba(255,255,255,.6)}
+.ctg h2{color:#fff}
+.ctg-pin{position:relative;margin-top:2.2rem}
+.ctg-svg{position:absolute;top:0;left:0;width:100%;height:30px;z-index:0;pointer-events:none;overflow:visible}
+.ctg-steps{display:grid;grid-template-columns:repeat(6,1fr);gap:1.5rem;position:relative;z-index:1}
+.ctg-step{position:relative;opacity:.3;transition:opacity .45s var(--ease-out)}
+.ctg-step h3,.ctg-step p{transform:translateY(14px);transition:transform .45s var(--ease-out)}
+.ctg-step.reached h3,.ctg-step.reached p{transform:none}
+.ctg-step.reached{opacity:1}
+.ctg-mobile .ctg-step,.ctg-mobile .ctg-step h3,.ctg-mobile .ctg-step p{opacity:1;transform:none}
+@media(max-width:820px),(prefers-reduced-motion:reduce){.ctg-step,.ctg-step h3,.ctg-step p{opacity:1;transform:none}}
+.ctg-step .n{font-family:var(--mono);font-size:.72rem;color:var(--red);font-weight:700;margin-bottom:1rem;width:30px;height:30px;border-radius:50%;border:2px solid var(--red);background:var(--dark);display:grid;place-items:center;transition:background .3s,color .3s,box-shadow .3s}
+.ctg-step.reached .n{background:var(--red);color:#fff;box-shadow:0 0 0 5px rgba(228,0,43,.22)}
+.ctg-step h3{color:#fff;font-size:var(--step-1);margin-bottom:.5rem;font-weight:700}
+.ctg-step p{color:rgba(255,255,255,.68);font-size:.95rem}
+.ctg-cta{margin-top:2.2rem;display:flex;justify-content:center}
+.ctg-mobile{display:none}
+/* ============ COMPLIANCE ============ */
+.comp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:1.8rem}
+.comp-card{border:1px solid var(--line);border-radius:14px;padding:1.6rem 1.4rem;background:var(--bg);transition:.3s}
+.comp-card:hover{border-color:var(--blue);transform:translateY(-4px)}
+.comp-ico{width:48px;height:48px;border-radius:11px;background:rgba(30,64,175,.08);display:grid;place-items:center;margin-bottom:1.1rem;color:var(--blue)}
+.comp-ico svg{width:26px;height:26px}
+.comp-card.green .comp-ico{background:rgba(31,157,85,.1);color:var(--green)}
+.comp-card h3{font-size:var(--step-1);margin-bottom:.4rem;font-weight:700}
+.comp-card p{font-size:.92rem;color:var(--ink-body)}
+/* ============ WHY BUY ============ */
+.why{position:relative;min-height:80vh;display:flex;align-items:center;overflow:hidden}
+.why-media{position:absolute;inset:0;z-index:0}
+.why-media img{width:100%;height:118%;object-fit:cover}
+.why-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(8,8,10,.35))}
+.why-card{position:relative;z-index:2;background:rgba(13,13,16,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:clamp(2rem,4vw,3.2rem);max-width:520px;box-shadow:0 40px 80px -30px rgba(0,0,0,.5)}
+.why-card .eyebrow{color:rgba(255,255,255,.65)}
+.why-card h2{font-size:var(--step-3);margin:.7rem 0 1.5rem;color:#fff}
+.why-card .why-list li{color:rgba(255,255,255,.92)}
+.why-list{display:flex;flex-direction:column;gap:.9rem;margin-bottom:1.8rem}
+.why-list li{display:flex;align-items:center;gap:.75rem;font-weight:500;color:var(--ink)}
+.why-list .tick{width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;flex:none}
+.why-list .tick svg{width:15px;height:15px}
+/* ============ SUPPORT STRIP ============ */
+.support{border-top:1px solid var(--line)}
+.support-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:1.5rem;margin-top:1.6rem}
+.support-item{display:flex;flex-direction:row;gap:.85rem;align-items:center}
+.support-item .ico{width:44px;height:44px;border-radius:10px;background:var(--surface);display:grid;place-items:center;color:var(--ink);flex:none}
+.support-item .ico svg{width:24px;height:24px}
+.support-item h4{font-family:var(--sans);font-weight:600;font-size:.92rem;color:var(--ink);letter-spacing:0;line-height:1.3;text-transform:none}
+/* ============ DARK CTA ============ */
+.darkcta{background:var(--dark);color:var(--on-dark);position:relative;overflow:hidden}
+.darkcta::before{content:"";position:absolute;top:50%;left:-10%;right:-10%;height:2px;background:linear-gradient(90deg,transparent,var(--red),transparent);transform:rotate(-2deg);opacity:.4}
+.darkcta-inner{display:grid;grid-template-columns:1.2fr .8fr;gap:3rem;align-items:center}
+.darkcta h2{color:#fff;font-size:var(--step-4)}
+.darkcta p{color:rgba(255,255,255,.72);margin:1rem 0 2rem;font-size:var(--step-1)}
+.news{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:1.8rem}
+.news h3{color:#fff;font-size:var(--step-1);margin-bottom:.4rem}
+.news p{color:rgba(255,255,255,.6);font-size:.92rem;margin:0 0 1.3rem}
+.news-field{position:relative;display:flex;border:1.5px solid rgba(255,255,255,.2);border-radius:11px;overflow:hidden;transition:border-color .3s,transform .3s}
+.news-field:focus-within{border-color:var(--red);transform:translateY(-2px)}
+.news-field input{flex:1;background:transparent;border:none;color:#fff;padding:1rem 1.1rem;font:inherit;outline:none}
+.news-field input::placeholder{color:rgba(255,255,255,.4)}
+.news-field button{width:52px;background:var(--red);color:#fff;display:grid;place-items:center}
+.news-field button:hover{background:var(--red-600)}
+.news-ok{color:var(--green);font-size:.9rem;margin-top:.8rem;display:none;align-items:center;gap:.4rem}
+.news-ok.show{display:flex}
+/* ============ FOOTER ============ */
+.footer{background:var(--dark);color:var(--on-dark);padding-block:clamp(3rem,6vw,4.5rem) 2rem}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.4fr;gap:2.5rem}
+.footer .logo-fallback{color:#fff}
+.footer-brand p{color:rgba(255,255,255,.6);max-width:32ch;margin-top:1rem;font-size:.95rem}
+.footer h4{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5);font-weight:500;margin-bottom:1.2rem}
+.footer-col a{display:block;padding:.35rem 0;color:rgba(255,255,255,.78);font-size:.95rem;transition:color .2s}
+.footer-col a:hover{color:var(--red)}
+.socials{display:flex;gap:.6rem;margin-top:1.4rem}
+.socials a{width:40px;height:40px;border-radius:9px;border:1px solid rgba(255,255,255,.15);display:grid;place-items:center;color:#fff;transition:.25s}
+.socials a:hover{background:var(--red);border-color:var(--red)}
+.socials svg{width:19px;height:19px}
+.footer-legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1.6rem;border-top:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.5);font-size:.82rem}
+.footer-legal .links{display:flex;gap:1.4rem;flex-wrap:wrap}
+.footer-legal a:hover{color:#fff}
+/* ============ VIEWS + TRANSITION ============ */
+.view{display:none}
+.view.active{display:block}
+.page-wipe{position:fixed;inset:0;z-index:950;background:var(--dark);transform:scaleY(0);transform-origin:bottom;pointer-events:none}
+.page-wipe .pw-logo{position:absolute;top:50%;left:50%;translate:-50% -50%;font-family:var(--display);font-weight:900;font-style:italic;font-size:2rem;color:#fff;opacity:0}
+.page-wipe .pw-logo .hl{color:var(--red)}
+/* ============ PDP ============ */
+.crumb{padding-top:clamp(6rem,10vw,7.5rem);padding-bottom:1rem}
+.crumb-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.crumb-path{font-family:var(--mono);font-size:var(--step--1);color:var(--muted);display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.crumb-path a{color:var(--ink-body);transition:color .2s}
+.crumb-path a:hover{color:var(--red)}
+.crumb-path .sep{opacity:.5}
+.crumb-path .cur{color:var(--red)}
+.back-home{display:inline-flex;align-items:center;gap:.5rem;font-weight:600;color:var(--ink)}
+.back-home:hover{color:var(--red)}
+.back-home svg{width:18px;height:18px}
+.pdp-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:start}
+.gallery-main{position:relative}
+.gallery-main .media{--ar:4/3;cursor:zoom-in}
+.gallery-main .chip-ca{position:absolute;top:1rem;left:1rem;z-index:3}
+.zoom-hint{position:absolute;bottom:1rem;right:1rem;z-index:3;background:rgba(11,11,13,.7);color:#fff;font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;padding:.4rem .6rem;border-radius:6px;display:flex;gap:.35rem;align-items:center}
+.thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:.6rem;margin-top:.7rem}
+.thumb{border-radius:9px;overflow:hidden;border:2px solid transparent;aspect-ratio:1;background:var(--surface-2);transition:border-color .2s}
+.thumb.active{border-color:var(--red)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+/* buy box */
+.buybox{position:sticky;top:90px;display:flex;flex-direction:column;gap:1.15rem}
+.vto{align-self:flex-start;display:inline-flex;align-items:center;gap:.5rem;background:var(--ink);color:#fff;padding:.55rem .95rem;border-radius:999px;font-size:.82rem;font-weight:500}
+.vto svg{width:16px;height:16px}
+.buybox h1{font-size:var(--step-3);font-weight:800}
+.buy-rating{display:flex;align-items:center;gap:.6rem;font-size:.9rem;color:var(--ink-body)}
+.stars{color:var(--red);letter-spacing:1px}
+.buy-price{display:flex;align-items:baseline;gap:.7rem}
+.buy-price .price{font-size:var(--step-2)}
+.buy-note{font-size:.82rem;color:var(--muted)}
+.kf-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;border-block:1px solid var(--line);padding-block:1.3rem}
+.kf{display:flex;gap:.7rem;align-items:flex-start}
+.kf .ico{width:38px;height:38px;border-radius:9px;background:var(--surface);display:grid;place-items:center;color:var(--blue);flex:none}
+.kf .ico svg{width:21px;height:21px}
+.kf .k{font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block}
+.kf .v{font-weight:600;color:var(--ink);font-size:.95rem;line-height:1.25}
+.color-row{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.color-row .k{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.swatch{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);position:relative;transition:.2s}
+.swatch[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 3px rgba(14,15,18,.08)}
+.qty{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;width:fit-content;overflow:hidden}
+.qty button{width:44px;height:44px;display:grid;place-items:center;color:var(--ink)}
+.qty button:hover{background:var(--surface)}
+.qty span{min-width:44px;text-align:center;font-family:var(--mono);font-weight:600}
+.buy-actions{display:flex;gap:.8rem;flex-wrap:wrap}
+.buy-actions .btn{flex:1;min-width:150px}
+.buy-fin{font-size:.85rem;color:var(--ink-body)}
+.benefit-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;border-top:1px solid var(--line);padding-top:1.2rem}
+.benefit{display:flex;gap:.55rem;align-items:flex-start;font-size:.86rem;color:var(--ink-body)}
+.benefit svg{width:19px;height:19px;color:var(--green);flex:none;margin-top:2px}
+.expect{background:var(--surface);border-radius:14px;padding:1.4rem}
+.expect h4{font-family:var(--display);font-size:1.05rem;margin-bottom:.9rem}
+.expect li{display:flex;gap:.6rem;align-items:flex-start;padding:.4rem 0;font-size:.9rem}
+.expect li svg{width:18px;height:18px;color:var(--red);flex:none;margin-top:3px}
+/* PDP tabs */
+.pdp-tabs{position:sticky;top:64px;z-index:70;background:var(--bg);border-block:1px solid var(--line);margin-top:clamp(3rem,6vw,5rem)}
+.pdp-tabs-inner{display:flex;align-items:center;gap:.3rem;position:relative;overflow-x:auto}
+.pdp-tab{padding:1.1rem 1.1rem;font-weight:600;color:var(--muted);white-space:nowrap;position:relative;transition:color .2s}
+.pdp-tab[aria-selected="true"]{color:var(--ink)}
+.pdp-tabs .tabs-ind{bottom:0}
+.pdp-tabs .warranty-tab{margin-left:auto;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.pdp-tabs .warranty-tab[aria-selected="true"]{color:var(--blue-500);font-weight:700}
+.pdp-panel{display:none}
+.pdp-panel.active{display:block;animation:fadeIn .4s var(--ease-out)}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.desc-body{max-width:70ch}
+.desc-body p{margin-bottom:1.1rem}
+/* spec table */
+.spec-group{margin-bottom:2.2rem}
+.spec-group h3{font-family:var(--display);font-size:var(--step-1);color:var(--ink);display:flex;align-items:center;gap:.7rem;margin-bottom:1rem}
+.spec-group h3::before{content:"";width:8px;height:8px;background:var(--blue);border-radius:2px;transform:rotate(45deg)}
+.spec-rows{border-top:1px solid var(--line)}
+.spec-row{display:grid;grid-template-columns:220px 1fr;gap:1rem;padding:.85rem 0;border-bottom:1px solid var(--line)}
+.spec-row .sk{font-family:var(--mono);font-size:.82rem;color:var(--muted);letter-spacing:.02em}
+.spec-row .sv{color:var(--ink);font-weight:500}
+.spec-cols{columns:2;column-gap:3rem}
+.spec-cols .spec-group{break-inside:avoid}
+/* faq */
+.faq{max-width:820px}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.3rem 0;text-align:left;font-family:var(--display);font-weight:700;font-size:var(--step-1);color:var(--ink)}
+.faq-icon{width:26px;height:26px;flex:none;position:relative}
+.faq-icon::before,.faq-icon::after{content:"";position:absolute;background:var(--red);border-radius:2px;transition:transform .3s}
+.faq-icon::before{top:50%;left:0;right:0;height:2.5px;translate:0 -50%}
+.faq-icon::after{left:50%;top:0;bottom:0;width:2.5px;translate:-50% 0}
+.faq-item.open .faq-icon::after{transform:scaleY(0)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s var(--ease-io)}
+.faq-a p{padding-bottom:1.3rem;color:var(--ink-body);max-width:64ch}
+/* ============ DESIGNER NOTES ============ */
+.dn-btn{position:fixed;bottom:1.5rem;right:1.5rem;z-index:880;background:var(--ink);color:#fff;display:inline-flex;align-items:center;gap:.6rem;padding:.85rem 1.2rem;border-radius:999px;font-weight:600;font-size:.92rem;box-shadow:0 16px 40px -14px rgba(0,0,0,.5);transition:transform .3s var(--ease-out),background .25s}
+.dn-btn:hover{transform:translateY(-3px);background:var(--red)}
+.dn-btn svg{width:18px;height:18px;color:var(--red);transition:color .25s}
+.dn-btn:hover svg{color:#fff}
+@media (prefers-reduced-motion:no-preference){.dn-btn{animation:dnNudge 4s ease-in-out 2s 2}}
+@keyframes dnNudge{0%,100%{transform:translateY(0)}4%{transform:translateY(-6px)}8%{transform:translateY(0)}}
+.dn-back{position:fixed;inset:0;z-index:1000;background:rgba(11,11,13,.55);opacity:0;visibility:hidden;transition:opacity .35s;backdrop-filter:blur(2px)}
+.dn-back.open{opacity:1;visibility:visible}
+.dn-panel{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);z-index:1001;background:var(--bg);transform:translateX(100%);transition:transform .45s var(--ease-io);display:flex;flex-direction:column;box-shadow:-30px 0 80px -30px rgba(0,0,0,.5)}
+.dn-panel.open{transform:translateX(0)}
+.dn-head{padding:1.8rem var(--gut) 1.5rem;border-bottom:1px solid var(--line);position:relative}
+.dn-head h2{font-size:var(--step-2);margin:.6rem 0 .7rem}
+.dn-head p{font-size:.95rem;color:var(--ink-body);max-width:44ch}
+.dn-close{position:absolute;top:1.4rem;right:var(--gut);width:40px;height:40px;border-radius:9px;border:1px solid var(--line);display:grid;place-items:center}
+.dn-close:hover{background:var(--surface)}
+.dn-close svg{width:20px;height:20px}
+.dn-body{overflow-y:auto;padding:1.5rem var(--gut);flex:1;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.dn-item{padding:1.3rem 0;border-bottom:1px solid var(--line)}
+.dn-item:last-child{border:none}
+.dn-item .dn-num{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:.6rem}
+.dn-item h3{font-family:var(--display);font-size:1.15rem;margin-bottom:.8rem}
+.dn-line{display:flex;gap:.6rem;align-items:flex-start;margin-bottom:.6rem;font-size:.92rem;line-height:1.5}
+.dn-line .lbl{font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;flex:none;width:52px;padding-top:2px;font-weight:700}
+.dn-line.prob .lbl{color:var(--muted)}
+.dn-line.fix .lbl{color:var(--red)}
+.dn-line.fix{color:var(--ink)}
+.dn-foot{padding:1.4rem var(--gut);border-top:1px solid var(--line);background:var(--surface)}
+.dn-foot .note{font-size:.82rem;color:var(--muted);margin-bottom:1rem}
+/* ============ LIGHTBOX ============ */
+.docview{position:fixed;inset:0;z-index:1010;background:var(--bg);overflow-y:auto;display:none;overscroll-behavior:contain}
+.docview.open{display:block}
+.dv-inner{max-width:760px;margin-inline:auto;padding:clamp(3rem,8vw,5.5rem) var(--gut) 4rem;position:relative}
+.dv-inner h1{font-size:var(--step-4);margin:.8rem 0 1rem}
+.dv-lede{font-size:var(--step-1);color:var(--ink-body);margin-bottom:3rem;max-width:52ch}
+.dv-item{padding:1.8rem 0;border-top:1px solid var(--line)}
+.dv-item h2{font-size:1.5rem;margin-bottom:1rem}
+.dv-prob,.dv-fix{margin-bottom:.9rem;line-height:1.6}
+.dv-prob span,.dv-fix span{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-bottom:.25rem}
+.dv-prob{color:var(--muted)} .dv-prob span{color:var(--muted)}
+.dv-fix{color:var(--ink)} .dv-fix span{color:var(--red)}
+.dv-foot{margin-top:3rem;font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+.dv-close{position:sticky;top:1.2rem;float:right;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center;z-index:2}
+.dv-close:hover{background:var(--surface)}
+.lightbox{position:fixed;inset:0;z-index:920;background:rgba(11,11,13,.94);display:none;align-items:center;justify-content:center;padding:4vw}
+.lightbox.open{display:flex}
+.lightbox img{max-width:100%;max-height:88vh;object-fit:contain;border-radius:8px}
+.lightbox .lb-close{position:absolute;top:1.5rem;right:1.5rem;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;display:grid;place-items:center}
+.lightbox .lb-close:hover{background:var(--red)}
+.lightbox .lb-close svg{width:24px;height:24px}
+/* ============ RESPONSIVE ============ */
+@media(max-width:1100px){
+  .cat-grid{grid-template-columns:repeat(2,1fr)}
+  .support-grid{grid-template-columns:repeat(3,1fr)}
+  .comp-grid{grid-template-columns:repeat(2,1fr)}
+  .darkcta-inner{grid-template-columns:1fr;gap:2rem}
+  .pdp-hero{grid-template-columns:1fr}
+  .buybox{position:static}
+}
+@media(max-width:1320px){
+  .nav-item>button,.nav-item>a{font-size:.85rem;padding:.5rem .5rem}
+  .header .btn-primary{padding:.6rem .9rem;font-size:.9rem}
+  .header-inner{gap:.8rem}
+}
+@media(max-width:1000px){
+  .nav,.header .btn-primary{display:none}
+  .hamburger{display:grid}
+}
+@media(max-width:820px){
+  .cards-3{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .ctg-steps,.ctg-svg{display:none}
+  .ctg-mobile{display:block;margin-top:2.5rem}
+  .spec-cols{columns:1}
+  .spec-row{grid-template-columns:1fr}
+  .spec-row .sk{font-size:.72rem;margin-bottom:.1rem}
+  .thumbs{grid-template-columns:repeat(6,1fr)}
+  .kf-grid{grid-template-columns:1fr}
+  .why-media::after{background:linear-gradient(0deg,rgba(8,8,10,.4),transparent)}
+}
+@media(max-width:560px){
+  .cat-grid{grid-template-columns:1fr}
+  .support-grid,.comp-grid,.footer-grid{grid-template-columns:1fr}
+  .marq-label{display:none}
+  .benefit-row{grid-template-columns:1fr}
+  .hero-ribbon{gap:1rem}
+}
+/* ============ REDUCED MOTION ============ */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .fade-up{opacity:1!important;transform:none!important}
+  .marq-track{animation:none!important;flex-wrap:wrap}
+  .cursor-dot,.cursor-ring{display:none!important}
+  .scroll-cue{display:none}
+}
+</style>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<div class="progress" id="progress"></div>
+<div class="page-wipe" id="pageWipe"><span class="pw-logo">VERTEX<span class="hl">.</span></span></div>
+
+<!-- ============ HEADER ============ -->
+<header class="header" id="header">
+  <div class="wrap header-inner">
+    <a href="#home" class="logo" data-view="home" aria-label="Vertex Powersports home">
+      <img src="https://appolo-atvs.myshopify.com/cdn/shop/files/vertex-logo.svg" alt="Vertex Powersports" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <span class="logo-fallback" style="display:none">VERTEX<span class="hl"> /</span></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <div class="nav-item" data-mega="atvs">
+        <button aria-expanded="false" aria-controls="mega-atvs">ATVs <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="mega" id="mega-atvs" role="region">
+          <div class="wrap mega-grid">
+            <div class="mega-col"><h4>By use</h4><a href="#product" data-view="product">Youth ATVs</a><a href="#home">Utility ATVs</a><a href="#home">Sport ATVs</a><a href="#home">Electric ATVs</a></div>
+            <div class="mega-col"><h4>By engine</h4><a href="#home">50–110cc</a><a href="#home">125cc</a><a href="#home">200cc+</a></div>
+            <div class="mega-col"><h4>By rider</h4><a href="#home">Kids</a><a href="#home">Beginner</a><a href="#home">Adult</a></div>
+            <a class="mega-feat link" href="#product" data-view="product" aria-label="View HAWK 110cc product page">
+              <div class="media" style="--ar:4/3"><img loading="lazy" src="https://appolo-atvs.myshopify.com/cdn/shop/files/new-pro-img1.png?width=600" alt="HAWK 110cc" onerror="mediaFail(this,'HAWK 110cc')"></div>
+              <span class="feat-name">HAWK 110cc</span> <span class="arrow-link" style="font-size:.85rem">View →</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav-item" data-mega="db">
+        <button aria-expanded="false" aria-controls="mega-db">Dirt Bikes <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="mega" id="mega-db" role="region">
+          <div class="wrap mega-grid">
+            <div class="mega-col"><h4>Displacement</h4><a href="#home">125cc</a><a href="#home">250cc</a><a href="#home">Pit Bikes</a></div>
+            <div class="mega-col"><h4>Electric</h4><a href="#home">E-Dirt Bikes</a><a href="#home">Youth Electric</a></div>
+            <div class="mega-col"><h4>Rider</h4><a href="#home">Beginner</a><a href="#home">Advanced</a></div>
+            <a class="mega-feat link" href="#home">
+              <div class="media" style="--ar:4/3"><img loading="lazy" src="https://appolo-atvs.myshopify.com/cdn/shop/files/DB36__0023_Layer-24-scaled.jpg?width=600" alt="DB-36 250cc" onerror="mediaFail(this,'DB-36 250cc')"></div>
+              <span class="feat-name">DB-36 250cc</span> <span class="arrow-link" style="font-size:.85rem">View →</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav-item" data-mega="sc">
+        <button aria-expanded="false" aria-controls="mega-sc">Scooters &amp; Motorcycles <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="mega" id="mega-sc" role="region">
+          <div class="wrap mega-grid">
+            <div class="mega-col"><h4>Scooters</h4><a href="#home">50cc Scooters</a><a href="#home">150cc Scooters</a></div>
+            <div class="mega-col"><h4>Motorcycles</h4><a href="#home">Street</a><a href="#home">Cruiser</a></div>
+            <div class="mega-col"><h4>Rider</h4><a href="#home">Commuter</a><a href="#home">Recreational</a></div>
+            <a class="mega-feat link" href="#home">
+              <div class="media" style="--ar:4/3"><img loading="lazy" src="https://appolo-atvs.myshopify.com/cdn/shop/files/red-spider6.jpg?width=600" alt="Bahama 150cc" onerror="mediaFail(this,'Bahama 150cc')"></div>
+              <span class="feat-name">Bahama 150cc</span> <span class="arrow-link" style="font-size:.85rem">View →</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav-item" data-mega="utv">
+        <button aria-expanded="false" aria-controls="mega-utv">UTVs &amp; Go-Karts <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="mega" id="mega-utv" role="region">
+          <div class="wrap mega-grid">
+            <div class="mega-col"><h4>UTVs</h4><a href="#home">Utility UTVs</a><a href="#home">Sport UTVs</a></div>
+            <div class="mega-col"><h4>Go-Karts</h4><a href="#home">Adult Karts</a><a href="#home">Youth Karts</a></div>
+            <div class="mega-col"><h4>Seats</h4><a href="#home">2-Seat</a><a href="#home">4-Seat</a></div>
+            <a class="mega-feat link" href="#home">
+              <div class="media" style="--ar:4/3"><img loading="lazy" src="https://appolo-atvs.myshopify.com/cdn/shop/files/CHA_THUMBNAIL-scaled.jpg?width=600" alt="Commander 200cc" onerror="mediaFail(this,'Commander 200cc')"></div>
+              <span class="feat-name">Commander 200cc</span> <span class="arrow-link" style="font-size:.85rem">View →</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav-item"><a href="#home">Kids / Fun / Toys</a></div>
+      <div class="nav-item"><a href="#home">Quick Links</a></div>
+    </nav>
+    <div class="utils">
+      <button aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
+      <button aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></button>
+      <button class="cart-btn" aria-label="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2l2.4 12.5a2 2 0 002 1.5h7.7a2 2 0 002-1.6L22 8H6"/><circle cx="9" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg><span class="cart-count" id="cartCount">2</span></button>
+      <a href="#home" class="btn btn-primary" data-magnetic>Shop all</a>
+      <button class="utils-icon hamburger" id="hamburger" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE SHEET -->
+<div class="msheet" id="msheet" aria-hidden="true">
+  <div class="msheet-top">
+    <span class="logo-fallback" style="font-family:var(--display);font-weight:900;font-style:italic;font-size:1.3rem;color:var(--ink)">VERTEX<span class="hl"> /</span></span>
+    <button id="msheetClose" aria-label="Close menu" style="width:44px;height:44px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:24px;height:24px"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="msheet-nav">
+    <div class="macc"><button aria-expanded="false">ATVs <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button><div class="macc-panel"><a href="#product" data-view="product">Youth ATVs — HAWK 110cc</a><a href="#home">Utility ATVs</a><a href="#home">Sport ATVs</a><a href="#home">Electric ATVs</a></div></div>
+    <div class="macc"><button aria-expanded="false">Dirt Bikes <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button><div class="macc-panel"><a href="#home">125cc</a><a href="#home">250cc</a><a href="#home">E-Dirt Bikes</a><a href="#home">Pit Bikes</a></div></div>
+    <div class="macc"><button aria-expanded="false">Scooters &amp; Motorcycles <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button><div class="macc-panel"><a href="#home">50cc Scooters</a><a href="#home">150cc Scooters</a><a href="#home">Motorcycles</a></div></div>
+    <div class="macc"><button aria-expanded="false">UTVs &amp; Go-Karts <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button><div class="macc-panel"><a href="#home">UTVs</a><a href="#home">Go-Karts</a><a href="#home">Youth Karts</a></div></div>
+    <div class="macc"><button aria-expanded="false">Kids / Fun / Toys <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button><div class="macc-panel"><a href="#home">Kids ATVs</a><a href="#home">Ride-ons</a><a href="#home">Accessories</a></div></div>
+    <div class="macc"><button aria-expanded="false">Quick Links <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button><div class="macc-panel"><a href="#home">About</a><a href="#home">Shipping &amp; delivery</a><a href="#home">Warranty</a><a href="#home">Order tracking</a><a href="#home">FAQs</a><a href="#home">Contact</a></div></div>
+  </div>
+  <a href="#home" class="btn btn-primary" data-view="home">Shop all machines</a>
+</div>
+
+<main id="main">
+<!-- ================= HOME VIEW ================= -->
+<section class="view active" id="view-home" data-screen-label="Homepage">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-h1">
+    <div class="hero-media" data-parallax="0.12"><img src="https://appolo-atvs.myshopify.com/cdn/shop/files/Rectangle_27.png?width=2000" alt="Rider on a Vertex machine across open terrain" onerror="mediaFail(this,'Vertex Powersports')"></div>
+    <div class="hero-scrim"></div>
+    <div class="wrap hero-inner">
+      <span class="eyebrow hero-eyebrow anim">Powersports · Built for every terrain</span>
+      <h1 id="hero-h1" data-split>Whatever you ride, ride <span class="hl">Vertex</span>.</h1>
+      <p class="hero-sub anim">High-performance dirt bikes, ATVs, UTVs, go-karts and more — built for every terrain, every skill level, and every kind of rider.</p>
+      <div class="hero-cta anim">
+        <a href="#home" class="btn btn-primary" data-magnetic>Shop all machines <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#cat" class="btn btn-ghost on-dark" data-scroll="#cat">Explore by category</a>
+      </div>
+      <div class="hero-ribbon anim">
+        <span><b data-count="6">6</b> trusted marques</span>
+        <span>Nationwide shipping 3–7 days</span>
+        <span>CARB-approved &amp; CA-legal options</span>
+      </div>
+    </div>
+      </section>
+
+  <!-- MARQUEE -->
+  <div class="marq-band">
+    <div class="marq-label"><span class="eyebrow">Rides we stock</span></div>
+    <div class="marq-mask"><div class="marq-track" id="marqTrack">
+      <img src="https://appolo-atvs.myshopify.com/cdn/shop/files/linhai.png?width=200" alt="Linhai" onerror="this.style.display='none'">
+      <img src="https://appolo-atvs.myshopify.com/cdn/shop/files/svn-cart.png?width=200" alt="SVN-Cart" onerror="this.style.display='none'">
+      <img src="https://appolo-atvs.myshopify.com/cdn/shop/files/jiajue.png?width=200" alt="Jiajue" onerror="this.style.display='none'">
+      <img src="https://appolo-atvs.myshopify.com/cdn/shop/files/odes.png?width=200" alt="Odes" onerror="this.style.display='none'">
+      <img src="https://appolo-atvs.myshopify.com/cdn/shop/files/jonway.png?width=200" alt="Jonway" onerror="this.style.display='none'">
+      <img src="https://appolo-atvs.myshopify.com/cdn/shop/files/vittaci.png?width=200" alt="Vitacci" onerror="this.style.display='none'">
+    </div></div>
+  </div>
+
+  <!-- CATEGORY GRID -->
+  <section class="section wrap" id="cat" aria-labelledby="cat-h">
+    <span class="eyebrow anim">Shop by category</span>
+    <div class="section-head"><h2 id="cat-h" class="anim" style="margin-top:.8rem">Find the machine that <span class="hl">fits the rider</span>.</h2></div>
+    <div class="cat-grid">
+      <a href="#home" class="cat-tile big anim"><div class="media"><img loading="lazy" src="https://appolo-atvs.myshopify.com/cdn/shop/files/red-spider6.jpg?width=1000" alt="Shop by vehicle type" onerror="mediaFail(this,'Vehicle type')"></div><div class="cat-tile-body"><h3>Shop by vehicle type</h3><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+      <a href="#home" class="cat-tile anim"><div class="media"><img loading="lazy" src="https://appolo-atvs.myshopify.com/cdn/shop/files/db-bike3.jpg?width=700" alt="Shop by engine size" onerror="mediaFail(this,'Engine size')"></div><div class="cat-tile-body"><h3>Shop by engine size</h3><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+      <a href="#home" class="cat-tile anim"><div class="media"><img loading="lazy" src="https://appolo-atvs.myshopify.com/cdn/shop/files/L1070620-scaled.jpg?width=700" alt="Shop by age" onerror="mediaFail(this,'Shop by age')"></div><div class="cat-tile-body"><h3>Shop by age</h3><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+      <a href="#home" class="cat-tile anim"><div class="media"><img loading="lazy" src="https://appolo-atvs.myshopify.com/cdn/shop/files/L1070622-scaled.jpg?width=700" alt="Electric rides" onerror="mediaFail(this,'Electric rides')"></div><div class="cat-tile-body"><h3>Electric rides</h3><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+      <a href="#home" class="cat-tile anim"><div class="media"><img loading="lazy" src="https://appolo-atvs.myshopify.com/cdn/shop/files/L1070623-scaled.jpg?width=700" alt="CARB-approved" onerror="mediaFail(this,'CARB-approved')"></div><div class="cat-tile-body"><h3>CARB-approved</h3><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+      <a href="#home" class="cat-tile wide anim"><div class="media"><img loading="lazy" src="https://appolo-atvs.myshopify.com/cdn/shop/collections/pro-new-img18.jpg?width=1000" alt="Shop by collection" onerror="mediaFail(this,'Collections')"></div><div class="cat-tile-body"><h3>Shop by collection</h3><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+    </div>
+  </section>
+
+  <!-- BY RIDER TABS -->
+  <section class="section rider" aria-labelledby="rider-h">
+    <div class="wrap">
+      <div class="rider-head">
+        <div>
+          <span class="eyebrow anim">By rider</span>
+          <div class="section-head"><h2 id="rider-h" class="anim" style="margin-top:.8rem">Built for where they're <span class="hl">starting from</span>.</h2></div>
+        </div>
+        <div class="tabs-bar" role="tablist" id="riderTabs">
+        <button class="tab-btn" role="tab" aria-selected="true" data-tab="beg">Beginner riders</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="youth">Youth</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="adult">Adults</button>
+        <span class="tabs-ind" id="riderInd"></span>
+        </div>
+      </div>
+      <div class="tab-panel active" data-panel="beg" role="tabpanel">
+        <p class="tab-lead">Confidence-first machines with adjustable limiters, automatic transmissions, and forgiving power delivery — the right place to learn.</p>
+        <div class="cards-3" id="cards-beg"></div>
+      </div>
+      <div class="tab-panel" data-panel="youth" role="tabpanel">
+        <p class="tab-lead">Sized and speed-limited for younger riders, with remote engine kill and tether safety as standard.</p>
+        <div class="cards-3" id="cards-youth"></div>
+      </div>
+      <div class="tab-panel" data-panel="adult" role="tabpanel">
+        <p class="tab-lead">More displacement, more terrain, more capability — for experienced riders who want room to push.</p>
+        <div class="cards-3" id="cards-adult"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEST SELLERS -->
+  <section class="section wrap" aria-labelledby="best-h">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap">
+      <div>
+        <span class="eyebrow anim">Best sellers</span>
+        <div class="section-head"><h2 id="best-h" class="anim" style="margin-top:.8rem">The machines riders <span class="hl">keep choosing</span>.</h2></div>
+      </div>
+      <a href="#home" class="arrow-link anim">View all <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="carousel"><div class="carousel-track" id="bestTrack"></div></div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- CART TO GARAGE -->
+  <section class="section ctg" aria-labelledby="ctg-h">
+    <div class="ctg-bg"><img loading="lazy" src="https://appolo-atvs.myshopify.com/cdn/shop/files/L1070624-scaled.jpg?width=1600" alt="" onerror="this.style.display='none'"></div>
+    <div class="wrap">
+      <span class="eyebrow anim">How it works</span>
+      <div class="section-head"><h2 id="ctg-h" class="anim" style="margin-top:.8rem">From cart to <span class="hl">garage</span>.</h2></div>
+      <div class="ctg-pin" id="ctgPin">
+        <svg class="ctg-svg" id="ctgSvg" viewBox="0 0 1200 30" preserveAspectRatio="none">
+          <path id="ctgPath" d="M15 15 H1015" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="2"/>
+          <path id="ctgPathFill" d="M15 15 H1015" fill="none" stroke="#E4002B" stroke-width="2" stroke-dasharray="1000" stroke-dashoffset="1000"/>
+          <circle id="ctgDot" cx="15" cy="15" r="5" fill="#E4002B"/>
+        </svg>
+        <div class="ctg-steps" id="ctgSteps">
+          <div class="ctg-step"><span class="n">01</span><h3>Choose your machine</h3><p>Filter by type, engine size, age, and terrain to find the right fit.</p></div>
+          <div class="ctg-step"><span class="n">02</span><h3>Order online</h3><p>Transparent pricing, no hidden fees, financing available at checkout.</p></div>
+          <div class="ctg-step"><span class="n">03</span><h3>Inspected &amp; packed</h3><p>Every unit gets a quality and performance check, then careful packaging.</p></div>
+          <div class="ctg-step"><span class="n">04</span><h3>Nationwide shipping</h3><p>Delivered in 3–7 business days, with tracking the whole way.</p></div>
+          <div class="ctg-step"><span class="n">05</span><h3>Assembly &amp; setup</h3><p>Most units arrive partially assembled; basic setup gets you riding.</p></div>
+          <div class="ctg-step"><span class="n">06</span><h3>Title &amp; registration</h3><p>MSO and title documentation included so you can register with confidence.</p></div>
+        </div>
+        <div class="ctg-mobile" id="ctgMobile"></div>
+      </div>
+      <div class="ctg-cta"><a href="#home" class="btn btn-primary" data-scroll="#best-h" data-magnetic>Start with best sellers <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </div>
+  </section>
+
+  <!-- TOP DEALS -->
+  <section class="section" style="background:var(--surface)" aria-labelledby="deals-h">
+    <div class="wrap">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap">
+        <div><span class="eyebrow anim">Top deals</span><div class="section-head"><h2 id="deals-h" class="anim" style="margin-top:.8rem">Priced to <span class="hl">move</span>.</h2></div></div>
+        <a href="#home" class="arrow-link anim">View all <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="carousel"><div class="carousel-track" id="dealsTrack"></div></div>
+    </div>
+  </section>
+
+  <!-- COMPLIANCE -->
+  <section class="section wrap" aria-labelledby="comp-h">
+    <span class="eyebrow anim">Ride with confidence</span>
+    <div class="section-head" style="max-width:34ch"><h2 id="comp-h" class="anim" style="margin-top:.8rem">Street-legal where it counts, <span class="hl">off-road</span> where it matters.</h2></div>
+    <div class="comp-grid">
+      <div class="comp-card anim"><div class="comp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>CARB-approved options</h3><p>Emissions-compliant models cleared for sale in every state, including California.</p></div>
+      <div class="comp-card green anim"><div class="comp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div><h3>CA-legal models</h3><p>Off-road and street-legal machines that meet California's requirements out of the box.</p></div>
+      <div class="comp-card anim"><div class="comp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v4M12 21v-2M4 12H2M22 12h-2"/><circle cx="12" cy="12" r="5"/></svg></div><h3>Warranty &amp; service</h3><p>Documented warranty coverage and a service network to keep you riding.</p></div>
+      <div class="comp-card anim"><div class="comp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><h3>Technical support</h3><p>Real people who ride, ready to help with setup, parts, and registration paperwork.</p></div>
+    </div>
+  </section>
+
+  <!-- NEW ARRIVALS -->
+  <section class="section wrap" aria-labelledby="new-h">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap">
+      <div><span class="eyebrow anim">New arrivals</span><div class="section-head"><h2 id="new-h" class="anim" style="margin-top:.8rem">Just <span class="hl">landed</span>.</h2></div></div>
+      <a href="#home" class="arrow-link anim">View all <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="carousel"><div class="carousel-track" id="newTrack"></div></div>
+  </section>
+
+  <!-- WHY BUY -->
+  <section class="why" aria-labelledby="why-h">
+    <div class="why-media" data-parallax="0.1"><img loading="lazy" src="https://appolo-atvs.myshopify.com/cdn/shop/files/Rectangle_8.png?width=2000" alt="Vertex machine on the trail" onerror="mediaFail(this,'Built to perform')"></div>
+    <div class="wrap"><div class="why-card anim">
+      <span class="eyebrow">Built to perform. Proven to last.</span>
+      <h2 id="why-h">Why buy from us.</h2>
+      <ul class="why-list">
+        <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg></span> Nationwide shipping, 3–7 business days</li>
+        <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg></span> Easy, transparent checkout with financing</li>
+        <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg></span> Every unit quality-checked before it ships</li>
+        <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg></span> Support available before and after the sale</li>
+      </ul>
+      <a href="#home" class="btn btn-primary" data-magnetic>Shop all machines <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div></div>
+  </section>
+
+  <!-- DARK CTA + FOOTER (home) -->
+  <div id="tail-home"></div>
+</section>
+
+<!-- ================= PRODUCT VIEW ================= -->
+<section class="view" id="view-product" data-screen-label="HAWK 110cc product page">
+  <div class="wrap crumb">
+    <div class="crumb-row">
+      <div class="crumb-path"><a href="#home" data-view="home">Home</a><span class="sep">/</span><a href="#home" data-view="home">ATVs</a><span class="sep">/</span><span>Youth ATVs</span><span class="sep">/</span><span class="cur">HAWK 110cc</span></div>
+      <a href="#home" class="back-home" data-view="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Back to home</a>
+    </div>
+  </div>
+
+  <section class="wrap pdp-hero" aria-label="HAWK 110cc">
+    <div class="gallery">
+      <div class="gallery-main">
+        <span class="chip chip-ca">CA-Legal</span>
+        <div class="media" id="galMedia"><img id="galImg" src="https://appolo-atvs.myshopify.com/cdn/shop/files/ENDORANCE__0000_IMG_4629.JPG-scaled.jpg?width=1000" alt="HAWK 110cc — main view" onerror="mediaFail(this,'HAWK 110cc')"></div>
+        <span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:14px;height:14px"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4M11 8v6M8 11h6"/></svg> Click to zoom</span>
+      </div>
+      <div class="thumbs" id="galThumbs"></div>
+    </div>
+    <div class="buybox">
+      <button class="vto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg> Virtual try-on</button>
+      <h1>HAWK 110cc</h1>
+      <div class="buy-rating"><span class="stars">★★★★★</span> <b>4.7</b> · <span style="color:var(--muted)">128 reviews</span></div>
+      <div class="buy-price"><span class="price sale">$1,299.00 <span class="was">$1,499.00</span></span></div>
+      <span class="buy-note">No hidden fees.</span>
+      <span class="stock in"><span class="dot"></span> In stock — ready to ship</span>
+      <div class="kf-grid">
+        <div class="kf"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></div><div><span class="k">Engine size</span><span class="v">110cc</span></div></div>
+        <div class="kf"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17V7a2 2 0 012-2h9l5 5v7"/><circle cx="8" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></div><div><span class="k">Transmission</span><span class="v">Automatic + reverse</span></div></div>
+        <div class="kf"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 12l4-2M5 19a9 9 0 1114 0"/></svg></div><div><span class="k">Top speed</span><span class="v">30 mph (limiter)</span></div></div>
+        <div class="kf"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="7" r="3"/><path d="M6 21c0-3.5 3-5 6-5s6 1.5 6 5"/></svg></div><div><span class="k">Recommended age</span><span class="v">10+</span></div></div>
+      </div>
+      <div class="color-row"><span class="k">Color</span>
+        <button class="swatch" aria-label="Red" aria-pressed="true" style="background:#E4002B"></button>
+        <button class="swatch" aria-label="Blue" aria-pressed="false" style="background:#1E40AF"></button>
+        <button class="swatch" aria-label="Green" aria-pressed="false" style="background:#1F9D55"></button>
+        <button class="swatch" aria-label="Black" aria-pressed="false" style="background:#0E0F12"></button>
+      </div>
+      <div class="color-row"><span class="k">Qty</span>
+        <div class="qty"><button id="qtyMinus" aria-label="Decrease">−</button><span id="qtyVal">1</span><button id="qtyPlus" aria-label="Increase">+</button></div>
+      </div>
+      <div class="buy-actions">
+        <button class="btn btn-primary" id="addCart" data-magnetic>Add to cart <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.5a2 2 0 002 1.5h7.7a2 2 0 002-1.6L22 8H6"/></svg></button>
+        <button class="btn btn-ghost">Buy it now</button>
+      </div>
+      <span class="buy-fin">Pay over time with financing at checkout.</span>
+      <div class="benefit-row">
+        <span class="benefit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg> Fast nationwide shipping (3–7 business days)</span>
+        <span class="benefit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg> CARB-approved model</span>
+        <span class="benefit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg> Warranty &amp; services included</span>
+        <span class="benefit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg> Fast logistics &amp; support</span>
+      </div>
+      <div class="expect">
+        <h4>What to expect</h4>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Some units may arrive partially assembled to ensure safe shipping and handling.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Basic assembly may be required upon delivery.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Each unit goes through a quality inspection and performance check before shipping.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg> All products are carefully packaged to minimize transit damage.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PDP TABS -->
+  <div class="pdp-tabs" id="pdpTabs">
+    <div class="wrap pdp-tabs-inner" role="tablist">
+      <button class="pdp-tab" role="tab" aria-selected="true" data-ptab="desc">Description</button>
+      <button class="pdp-tab" role="tab" aria-selected="false" data-ptab="specs">Specifications</button>
+      <button class="pdp-tab" role="tab" aria-selected="false" data-ptab="ship">Shipping &amp; Assembly</button>
+      <button class="pdp-tab warranty-tab" role="tab" aria-selected="false" data-ptab="warranty">Warranty / MSO</button>
+      <span class="tabs-ind" id="pdpInd"></span>
+    </div>
+  </div>
+
+  <section class="section wrap">
+    <div class="pdp-panel active" data-ppanel="desc">
+      <div class="desc-body">
+        <p>The HAWK 110cc is built for first-time and youth riders who are ready for a real machine — not a toy. Its 110cc four-stroke engine delivers smooth, predictable power, and an automatic transmission with reverse means there is no clutch to manage while learning the basics.</p>
+        <p>Safety is engineered in, not bolted on. An adjustable throttle limiter lets a parent or coach cap the top speed while skills build, and a remote engine kill and tether switch give an adult a way to stop the machine instantly. A tubular steel frame, hydraulic front disc brake, and independent front suspension keep the ride composed on uneven ground.</p>
+        <p>Most units ship partially assembled and quality-checked; basic setup gets you riding, and MSO and title documentation are included. It is CARB-approved and CA-legal for off-road use.</p>
+      </div>
+    </div>
+    <div class="pdp-panel" data-ppanel="specs" id="specsPanel">
+      <div class="spec-cols">
+        <div class="spec-group"><h3>Powertrain</h3><div class="spec-rows">
+          <div class="spec-row"><span class="sk">Engine</span><span class="sv">110cc single-cylinder, 4-stroke, air-cooled</span></div>
+          <div class="spec-row"><span class="sk">Power</span><span class="sv">7 hp (est.)</span></div>
+          <div class="spec-row"><span class="sk">Fuel system</span><span class="sv">Carbureted</span></div>
+          <div class="spec-row"><span class="sk">Transmission</span><span class="sv">Automatic with reverse</span></div>
+          <div class="spec-row"><span class="sk">Starter</span><span class="sv">Electric start (kick backup)</span></div>
+          <div class="spec-row"><span class="sk">Final drive</span><span class="sv">Chain</span></div>
+        </div></div>
+        <div class="spec-group"><h3>Chassis &amp; suspension</h3><div class="spec-rows">
+          <div class="spec-row"><span class="sk">Frame</span><span class="sv">Tubular steel</span></div>
+          <div class="spec-row"><span class="sk">Front suspension</span><span class="sv">Independent A-arm</span></div>
+          <div class="spec-row"><span class="sk">Rear suspension</span><span class="sv">Swingarm with mono-shock</span></div>
+          <div class="spec-row"><span class="sk">Front brake</span><span class="sv">Hydraulic disc</span></div>
+          <div class="spec-row"><span class="sk">Rear brake</span><span class="sv">Drum</span></div>
+        </div></div>
+        <div class="spec-group"><h3>Dimensions &amp; weight</h3><div class="spec-rows">
+          <div class="spec-row"><span class="sk">Seat height</span><span class="sv">26 in</span></div>
+          <div class="spec-row"><span class="sk">Wheelbase</span><span class="sv">37 in</span></div>
+          <div class="spec-row"><span class="sk">Ground clearance</span><span class="sv">4.5 in</span></div>
+          <div class="spec-row"><span class="sk">Dry weight</span><span class="sv">150 lb</span></div>
+          <div class="spec-row"><span class="sk">Max load</span><span class="sv">120 lb</span></div>
+        </div></div>
+        <div class="spec-group"><h3>Wheels &amp; tires</h3><div class="spec-rows">
+          <div class="spec-row"><span class="sk">Front tire</span><span class="sv">19×7-8</span></div>
+          <div class="spec-row"><span class="sk">Rear tire</span><span class="sv">18×9.5-8</span></div>
+          <div class="spec-row"><span class="sk">Rims</span><span class="sv">Steel</span></div>
+        </div></div>
+        <div class="spec-group"><h3>Rider &amp; safety</h3><div class="spec-rows">
+          <div class="spec-row"><span class="sk">Recommended age</span><span class="sv">10+</span></div>
+          <div class="spec-row"><span class="sk">Speed limiter</span><span class="sv">Adjustable throttle limiter</span></div>
+          <div class="spec-row"><span class="sk">Safety</span><span class="sv">Remote engine kill, tether switch</span></div>
+        </div></div>
+        <div class="spec-group"><h3>Compliance</h3><div class="spec-rows">
+          <div class="spec-row"><span class="sk">Emissions</span><span class="sv">CARB-approved</span></div>
+          <div class="spec-row"><span class="sk">Street/trail</span><span class="sv">CA-legal (off-road)</span></div>
+          <div class="spec-row"><span class="sk">Certificate</span><span class="sv">CE</span></div>
+        </div></div>
+      </div>
+    </div>
+    <div class="pdp-panel" data-ppanel="ship">
+      <div class="desc-body">
+        <p><strong>Shipping window.</strong> Orders ship within 1–2 business days and arrive in 3–7 business days, with tracking provided the whole way.</p>
+        <p><strong>What arrives assembled.</strong> The frame, engine, suspension, and wheels arrive assembled and quality-checked. Basic setup — handlebars, mirrors, seat, and a fluids/fasteners check — is completed on delivery.</p>
+        <p><strong>Packaging.</strong> Every unit is crated and padded to minimize transit damage, and inspected for performance before it leaves the warehouse.</p>
+        <p><strong>Support.</strong> Our team can walk you through setup and registration paperwork — reach us any business day.</p>
+      </div>
+    </div>
+    <div class="pdp-panel" data-ppanel="warranty">
+      <div class="desc-body">
+        <p><strong>Warranty coverage.</strong> The HAWK 110cc carries a limited warranty on the engine and frame against manufacturing defects, with parts support available through our service network.</p>
+        <p><strong>MSO &amp; title documentation.</strong> A Manufacturer's Statement of Origin (MSO) and title documentation are included with every unit, so you can register and title the machine with confidence where applicable. We provide guidance on the paperwork your state requires.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" style="background:var(--surface)" aria-labelledby="faq-h">
+    <div class="wrap">
+      <span class="eyebrow anim">Frequently asked</span>
+      <div class="section-head"><h2 id="faq-h" class="anim" style="margin-top:.8rem;font-size:var(--step-3)">Questions, <span class="hl">answered</span>.</h2></div>
+      <div class="faq" id="faq" style="margin-top:2rem"></div>
+    </div>
+  </section>
+
+  <!-- RELATED -->
+  <section class="section wrap" aria-labelledby="rel-h">
+    <div class="section-head"><h2 id="rel-h" class="anim" style="font-size:var(--step-3)">Related <span class="hl">machines</span>.</h2></div>
+    <div class="cards-3" id="relatedCards" style="margin-top:2rem"></div>
+  </section>
+
+  <div id="tail-product"></div>
+</section>
+</main>
+
+<!-- SHARED TAIL TEMPLATE injected into both views via JS -->
+<template id="tailTpl">
+  <section class="section support wrap" aria-label="Support">
+    <span class="eyebrow">Here for the long haul</span>
+    <div class="support-grid">
+      <div class="support-item"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="18.5" cy="18.5" r="2"/></svg></div><h4>Nationwide shipping</h4></div>
+      <div class="support-item"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/></svg></div><h4>Warranty</h4></div>
+      <div class="support-item"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><h4>Technical support</h4></div>
+      <div class="support-item"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg></div><h4>Assembly information</h4></div>
+      <div class="support-item"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg></div><h4>Order tracking</h4></div>
+      <div class="support-item"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg></div><h4>MSO / title documentation</h4></div>
+    </div>
+  </section>
+
+  <section class="section darkcta" aria-labelledby="dc-h">
+    <div class="wrap darkcta-inner">
+      <div>
+        <span class="eyebrow" style="color:rgba(255,255,255,.6)">Ready when you are</span>
+        <h2 id="dc-h" data-split style="margin-top:.8rem">Find your <span class="hl">machine</span>.</h2>
+        <p>Tell us how you ride — we'll help you get there.</p>
+        <a href="#home" class="btn btn-primary" data-view="home" data-magnetic>Shop all machines <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="news">
+        <h3>Stay in the loop</h3>
+        <p>Stay updated on new arrivals and drops.</p>
+        <form class="news-form">
+          <div class="news-field"><input type="email" required placeholder="Your email address" aria-label="Email address"><button type="submit" aria-label="Subscribe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+          <span class="news-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px"><path d="M5 12l5 5L20 7"/></svg> You're on the list.</span>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand"><span class="logo-fallback" style="font-family:var(--display);font-weight:900;font-style:italic;font-size:1.4rem;color:#fff">VERTEX<span class="hl"> /</span></span><p>Supplying performance-driven products your customers can trust.</p>
+          <div class="socials">
+            <a href="#home" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 22v-8h3l1-4h-4V8c0-1 .3-2 2-2h2V2h-3c-3 0-5 2-5 5v3H6v4h3v8z"/></svg></a>
+            <a href="#home" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+            <a href="#home" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 8s-.2-1.5-.8-2.1c-.8-.8-1.7-.8-2.1-.9C16.2 4.7 12 4.7 12 4.7s-4.2 0-7.1.3c-.4.1-1.3.1-2.1.9C2.2 6.5 2 8 2 8s-.2 1.7-.2 3.5v1c0 1.8.2 3.5.2 3.5s.2 1.5.8 2.1c.8.8 1.8.8 2.3.9 1.7.2 7.1.3 7.1.3s4.2 0 7.1-.3c.4-.1 1.3-.1 2.1-.9.6-.6.8-2.1.8-2.1s.2-1.7.2-3.5v-1C22.2 9.7 22 8 22 8zM10 15V9l5 3z"/></svg></a>
+            <a href="#home" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 3c.3 2 1.6 3.6 4 4v3c-1.5 0-2.9-.5-4-1.3V15a6 6 0 11-6-6v3a3 3 0 103 3V3z"/></svg></a>
+            <a href="#home" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 3h3l-7 8 8 10h-6l-5-6-5 6H3l8-9L3 3h6l4 5z"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col"><h4>Top categories</h4><a href="#home">ATVs</a><a href="#home">Dirt Bikes</a><a href="#home">UTVs</a><a href="#home">Go-Karts</a><a href="#home">Scooters</a><a href="#home">Motorcycles</a></div>
+        <div class="footer-col"><h4>Support</h4><a href="#home">FAQs</a><a href="#home">Shipping &amp; delivery</a><a href="#home">Assembly information</a><a href="#home">Warranty information</a></div>
+        <div class="footer-col"><h4>Subscribe</h4><p style="color:rgba(255,255,255,.6);font-size:.9rem;margin-bottom:1rem">Stay updated on new arrivals and drops.</p>
+          <form class="news-form"><div class="news-field"><input type="email" required placeholder="Email" aria-label="Email"><button type="submit" aria-label="Subscribe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div><span class="news-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px"><path d="M5 12l5 5L20 7"/></svg> You're on the list.</span></form>
+        </div>
+      </div>
+      <div class="footer-legal">
+        <span>© 2026 Vertex Powersports</span>
+        <div class="links"><a href="#home">Terms and Conditions</a><a href="#home">Cookies Policy</a><a href="#home">Privacy Policy</a></div>
+      </div>
+    </div>
+  </footer>
+</template>
+
+<!-- ONE-TIME HINT -->
+<div class="hint" id="hint" role="status">
+  <div><span class="tip">Tip</span><p>This machine opens a full product page. Click to preview.</p></div>
+  <button id="hintClose" aria-label="Dismiss"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+
+<!-- DESIGNER NOTES -->
+<button class="dn-btn" id="dnBtn" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.4H22l-6 4.5 2.3 7.1L12 16.8 5.7 21l2.3-7.1-6-4.5h7.6z"/></svg> Designer's notes</button>
+<div class="dn-back" id="dnBack"></div>
+<aside class="dn-panel" id="dnPanel" role="dialog" aria-modal="true" aria-labelledby="dn-title" aria-hidden="true">
+  <div class="dn-head">
+    <button class="dn-close" id="dnClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <span class="eyebrow" style="color:var(--muted)">Why we rebuilt this</span>
+    <h2 id="dn-title">The current site vs. this concept.</h2>
+    <p>The homepage above is intentionally kept clean. This panel is the strategy behind every decision.</p>
+  </div>
+  <div class="dn-body" id="dnBody" data-lenis-prevent></div>
+  <div class="dn-foot">
+    <p class="note">Prices and specifications shown are illustrative for this concept.</p>
+    <a href="#" class="btn btn-ghost" id="dnDoc">Read the full breakdown →</a>
+  </div>
+</aside>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="lb-close" id="lbClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <img id="lbImg" alt="HAWK 110cc enlarged">
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+/* ===== helpers ===== */
+const CDN='https://appolo-atvs.myshopify.com/cdn/shop/files/';
+const RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function mediaFail(img,label){img.classList.add('media__img--failed');const m=img.closest('.media');if(m){m.classList.add('media--fallback');m.setAttribute('data-fallback',label||'Vertex');}}
+window.mediaFail=mediaFail;
+const $=(s,c=document)=>c.querySelector(s);
+const $$=(s,c=document)=>[...c.querySelectorAll(s)];
+
+/* ===== product data ===== */
+function card(p){
+  const badges=(p.badges||[]).map(b=>`<span class="chip ${b.c}">${b.t}</span>`).join('');
+  const priceHtml=p.was?`<span class="price sale">${p.price} <span class="was">${p.was}</span></span>`:`<span class="price">${p.price}</span>`;
+  const stock=p.low?`<span class="stock low"><span class="dot"></span> Low stock</span>`:`<span class="stock in"><span class="dot"></span> In stock</span>`;
+  const live=p.live;
+  const el=document.createElement(live?'a':'div');
+  el.className='card'+(live?' live':'')+' anim';
+  if(live){el.href='#product';el.setAttribute('data-view','product');el.setAttribute('aria-label','View the HAWK 110cc product page');el.setAttribute('data-magnetic-off','');}
+  el.innerHTML=`
+    ${live?'<span class="live-chip">Live preview <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:12px;height:12px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>':''}
+    <div class="media"><div class="card-badges">${badges}</div><img loading="lazy" src="${p.img}?width=800" alt="${p.name}" onerror="mediaFail(this,'${p.name.replace(/'/g,'')}')">${live?'<span class="live-bar">View product <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>':''}</div>
+    <div class="card-body">
+      <h3 class="card-title">${p.name}</h3>
+      <div class="spec-tokens"><div class="spec-token"><span class="k">Engine</span><span class="v">${p.cc}<small>cc</small></span></div><div class="spec-token"><span class="k">Top speed</span><span class="v">${p.mph}<small>mph</small></span></div></div>
+      ${stock}
+      <div class="card-foot">${priceHtml}${live?'':'<button class="qadd" aria-label="Add '+p.name+' to cart" data-qadd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>'}</div>
+    </div>`;
+  return el;
+}
+const CA={c:'chip-ca',t:'CA-Legal'};
+const best=[
+  {name:'HAWK 110cc',cc:110,mph:30,price:'$1,299.00',img:CDN+'new-pro-img1.png',badges:[CA],live:true},
+  {name:'Commander 125cc',cc:125,mph:35,price:'$1,749.00',img:CDN+'CHA_THUMBNAIL-scaled.jpg',badges:[CA]},
+  {name:'Commander 200cc',cc:200,mph:45,price:'$2,399.00',img:CDN+'DB36__0023_Layer-24-scaled.jpg',badges:[CA],low:true},
+];
+const deals=[
+  {name:'DB-35 125cc',cc:125,mph:40,price:'$1,499.00',was:'$1,699.00',img:CDN+'db-bike3.jpg'},
+  {name:'DB-36 250cc',cc:250,mph:55,price:'$2,199.00',img:CDN+'DB36__0023_Layer-24-scaled.jpg',badges:[CA]},
+  {name:'DB-36 250cc Deluxe',cc:250,mph:60,price:'$2,499.00',was:'$2,799.00',img:CDN+'CHA_THUMBNAIL-scaled.jpg',badges:[{c:'chip-carb',t:'DOT'},CA],low:true},
+];
+const arrivals=[
+  {name:'Commander 125cc',cc:125,mph:35,price:'$1,749.00',img:CDN+'DB36__0023_Layer-24-scaled.jpg'},
+  {name:'Clash 200 EFI',cc:200,mph:50,price:'$2,299.00',img:CDN+'red-spider6.jpg',badges:[{c:'chip-efi',t:'EFI'}]},
+  {name:'Champion 200 EFI',cc:200,mph:52,price:'$2,499.00',img:CDN+'CHA_THUMBNAIL-scaled.jpg',badges:[{c:'chip-efi',t:'EFI'},CA]},
+];
+const riders={
+  beg:[deals[0],best[1],arrivals[1]],
+  youth:[{...best[0],live:false},{name:'Commander 110cc',cc:110,mph:28,price:'$1,199.00',img:CDN+'red-spider6.jpg',badges:[CA]},{name:'HAWK 90cc',cc:90,mph:22,price:'$999.00',img:CDN+'L1070620-scaled.jpg',badges:[CA]}],
+  adult:[deals[1],best[2],arrivals[2]],
+};
+const related=[best[1],deals[0],arrivals[2]];
+
+function fill(id,arr){const t=$('#'+id);if(!t)return;arr.forEach(p=>t.appendChild(card(p)));}
+fill('bestTrack',best);fill('dealsTrack',deals);fill('newTrack',arrivals);
+fill('cards-beg',riders.beg);fill('cards-youth',riders.youth);fill('cards-adult',riders.adult);
+fill('relatedCards',related);
+
+/* ===== gallery ===== */
+const galImgs=['ENDORANCE__0000_IMG_4629.JPG-scaled.jpg','ENDORANCE__0001_IMG_4630.JPG-scaled.jpg','8R9A6826-scaled.jpg','8R9A6830-scaled.jpg','image-1-17.jpg','new-pro-img1.png'];
+const galThumbs=$('#galThumbs');
+galImgs.forEach((f,i)=>{
+  const b=document.createElement('button');b.className='thumb'+(i===0?' active':'');b.setAttribute('aria-label','View image '+(i+1));
+  b.innerHTML=`<img loading="lazy" src="${CDN+f}?width=200" alt="HAWK 110cc thumbnail ${i+1}" onerror="mediaFail(this,'HAWK')">`;
+  b.addEventListener('click',()=>{
+    $$('.thumb',galThumbs).forEach(t=>t.classList.remove('active'));b.classList.add('active');
+    const main=$('#galImg');
+    if(window.gsap&&!RM){gsap.to(main,{opacity:0,duration:.15,onComplete:()=>{main.src=CDN+f+'?width=1000';gsap.fromTo(main,{opacity:0,scale:1.06},{opacity:1,scale:1,duration:.5,ease:'power2.out'});}});}
+    else{main.src=CDN+f+'?width=1000';}
+  });
+  galThumbs.appendChild(b);
+});
+
+/* ===== inject tails ===== */
+const tail=$('#tailTpl').content;
+$('#tail-home').appendChild(tail.cloneNode(true));
+$('#tail-product').appendChild(tail.cloneNode(true));
+
+/* ===== faq ===== */
+const faqs=[
+  ['What is the return policy?','Unused units in original packaging can be returned within 30 days of delivery. Return shipping and a restocking fee may apply; contact support to start a return.'],
+  ['Are any purchases final sale?','Clearance and made-to-order units may be marked final sale. Any final-sale status is shown clearly on the product page before checkout.'],
+  ['When will I get my order?','Orders ship within 1–2 business days and typically arrive in 3–7 business days, with tracking provided the whole way.'],
+  ['Where are your products manufactured?','Our machines are built by established powersports manufacturers and quality-checked before they ship to you.'],
+  ['How much does shipping cost?','Shipping is calculated at checkout based on your location and the unit. Many machines ship free within the contiguous US.'],
+];
+const faqWrap=$('#faq');
+faqs.forEach(([q,a])=>{
+  const item=document.createElement('div');item.className='faq-item';
+  item.innerHTML=`<button class="faq-q" aria-expanded="false">${q}<span class="faq-icon"></span></button><div class="faq-a"><p>${a}</p></div>`;
+  const btn=$('.faq-q',item),panel=$('.faq-a',item);
+  btn.addEventListener('click',()=>{const open=item.classList.toggle('open');btn.setAttribute('aria-expanded',open);panel.style.maxHeight=open?panel.scrollHeight+'px':0;});
+  faqWrap.appendChild(item);
+});
+
+/* ===== ctg mobile stepper ===== */
+const ctgM=$('#ctgMobile');
+$$('#ctgSteps .ctg-step').forEach(s=>{
+  const d=document.createElement('div');d.className='ctg-step';d.style.marginBottom='1.6rem';d.innerHTML=s.innerHTML;ctgM.appendChild(d);
+});
+
+/* ===== VIEW SWITCHING ===== */
+let lenis=null;
+function scrollTop(){if(lenis){lenis.scrollTo(0,{immediate:true});}window.scrollTo(0,0);}
+function switchView(name){
+  const cur=$('.view.active');const next=$('#view-'+name);
+  if(!next||cur===next)return;
+  const wipe=$('#pageWipe'),logo=$('.pw-logo',wipe);
+  const doSwap=()=>{cur.classList.remove('active');next.classList.add('active');scrollTop();ScrollTrigger&&ScrollTrigger.refresh();initReveals(next);requestAnimationFrame(()=>{if(name==='product'&&syncPdpTabs)syncPdpTabs();if(name==='home'&&syncRiderTabs)syncRiderTabs();});};
+  if(window.gsap&&!RM){
+    const tl=gsap.timeline();
+    tl.set(wipe,{transformOrigin:'bottom'}).to(wipe,{scaleY:1,duration:.4,ease:'power3.inOut'})
+      .to(logo,{opacity:1,duration:.15},'-=.2').add(doSwap)
+      .set(wipe,{transformOrigin:'top'}).to(wipe,{scaleY:0,duration:.45,ease:'power3.inOut'},'+=.05')
+      .to(logo,{opacity:0,duration:.2},'-=.4');
+  }else{doSwap();}
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-view]');
+  if(t){e.preventDefault();closeMsheet();switchView(t.getAttribute('data-view'));}
+});
+
+/* ===== header ===== */
+const header=$('#header');let lastY=0;
+function onScroll(y){
+  header.classList.toggle('scrolled',y>40);
+  if(y>lastY&&y>300){header.classList.add('hide');closeMega();}else{header.classList.remove('hide');}
+  lastY=y;
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  $('#progress').style.transform='scaleX('+(h>0?y/h:0)+')';
+}
+
+/* ===== mega menu ===== */
+let megaTimer;
+function closeMega(){$$('.nav-item.open').forEach(n=>{n.classList.remove('open');$('button',n)?.setAttribute('aria-expanded','false');});}
+$$('.nav-item[data-mega]').forEach(item=>{
+  const btn=$('button',item);
+  item.addEventListener('mouseenter',()=>{clearTimeout(megaTimer);closeMega();item.classList.add('open');btn.setAttribute('aria-expanded','true');});
+  item.addEventListener('mouseleave',()=>{megaTimer=setTimeout(()=>{item.classList.remove('open');btn.setAttribute('aria-expanded','false');},150);});
+  btn.addEventListener('click',e=>{e.preventDefault();const o=item.classList.contains('open');closeMega();if(!o){item.classList.add('open');btn.setAttribute('aria-expanded','true');}});
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMega();});
+
+/* ===== mobile sheet ===== */
+const msheet=$('#msheet');
+function openMsheet(){msheet.classList.add('open');msheet.setAttribute('aria-hidden','false');$('#hamburger').setAttribute('aria-expanded','true');document.body.style.overflow='hidden';if(lenis)lenis.stop();}
+function closeMsheet(){msheet.classList.remove('open');msheet.setAttribute('aria-hidden','true');$('#hamburger').setAttribute('aria-expanded','false');document.body.style.overflow='';if(lenis)lenis.start();}
+$('#hamburger').addEventListener('click',openMsheet);
+$('#msheetClose').addEventListener('click',closeMsheet);
+$$('.macc>button').forEach(b=>b.addEventListener('click',()=>{
+  const acc=b.parentElement,panel=$('.macc-panel',acc),open=acc.classList.toggle('open');
+  b.setAttribute('aria-expanded',open);panel.style.maxHeight=open?panel.scrollHeight+'px':0;
+}));
+
+/* ===== rider tabs ===== */
+function setupTabs(barSel,btnSel,indSel,panelSel,attr){
+  const bar=$(barSel);if(!bar)return null;const ind=$(indSel);
+  const btns=$$(btnSel,bar);
+  function move(btn){ind.style.width=btn.offsetWidth+'px';ind.style.transform='translateX('+btn.offsetLeft+'px)';}
+  function sync(){const s=btns.find(b=>b.getAttribute('aria-selected')==='true')||btns[0];if(s)move(s);}
+  btns.forEach(btn=>btn.addEventListener('click',()=>{
+    btns.forEach(b=>b.setAttribute('aria-selected','false'));btn.setAttribute('aria-selected','true');move(btn);
+    const key=btn.getAttribute(attr);
+    $$(panelSel).forEach(p=>p.classList.toggle('active',p.getAttribute(panelSel.includes('ppanel')?'data-ppanel':'data-panel')===key));
+  }));
+  requestAnimationFrame(sync);
+  window.addEventListener('resize',sync);
+  return sync;
+}
+const syncRiderTabs=setupTabs('#riderTabs','.tab-btn','#riderInd','[data-panel]','data-tab');
+const syncPdpTabs=setupTabs('#pdpTabs','.pdp-tab','#pdpInd','[data-ppanel]','data-ptab');
+
+/* ===== qty + swatch + add to cart ===== */
+let qty=1;const qv=$('#qtyVal');
+$('#qtyPlus')?.addEventListener('click',()=>{qty++;qv.textContent=qty;});
+$('#qtyMinus')?.addEventListener('click',()=>{if(qty>1){qty--;qv.textContent=qty;}});
+$$('.swatch').forEach(s=>s.addEventListener('click',()=>{$$('.swatch').forEach(x=>x.setAttribute('aria-pressed','false'));s.setAttribute('aria-pressed','true');}));
+function bumpCart(n=1){const c=$('#cartCount');c.textContent=(+c.textContent+n);c.classList.add('bump');setTimeout(()=>c.classList.remove('bump'),300);}
+$('#addCart')?.addEventListener('click',()=>bumpCart(qty));
+document.addEventListener('click',e=>{const q=e.target.closest('[data-qadd]');if(q){e.preventDefault();bumpCart(1);}});
+
+/* ===== newsletter ===== */
+document.addEventListener('submit',e=>{if(e.target.classList.contains('news-form')){e.preventDefault();const ok=$('.news-ok',e.target);ok.classList.add('show');e.target.querySelector('input').value='';}});
+
+/* ===== lightbox ===== */
+const lb=$('#lightbox'),lbImg=$('#lbImg');let lastFocus;
+$('#galMedia')?.addEventListener('click',()=>{lastFocus=document.activeElement;lbImg.src=$('#galImg').src;lb.classList.add('open');document.body.style.overflow='hidden';if(lenis)lenis.stop();$('#lbClose').focus();});
+function closeLb(){lb.classList.remove('open');document.body.style.overflow='';if(lenis)lenis.start();lastFocus&&lastFocus.focus();}
+$('#lbClose').addEventListener('click',closeLb);
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open'))closeLb();});
+
+/* ===== designer notes ===== */
+const dnData=[
+  ['01 · First impression & hierarchy','The hero headline is set in white type over a bright, busy photo — low contrast and hard to read; the message competes with the image.','A cinematic, left-anchored gradient scrim, larger display type with a line-mask reveal, one accent word, and an always-visible primary CTA. Contrast meets WCAG AA.'],
+  ['02 · Navigation & findability','A flat top nav with generic dropdowns; no mega-menu, no featured pathways; search, account and cart are small and easy to miss.','A sticky, condensing header with an accessible mega-menu (category columns + featured machine thumbnails), a prominent search, and a clearer cart affordance.'],
+  ['03 · Product presentation & pricing','Nearly every product reads "Engine Size: N/A", "Top Speed: N/A", "$0.00", and "Sold out" — the store looks unfinished and out of stock.','Spec-forward cards showing real displacement and top speed, believable pricing, live in-stock states, quick-add, and CA-legal / CARB chips.'],
+  ['04 · Specifications readability','On the product page the specifications are a single unformatted wall of text — almost unreadable, and impossible to scan for the one number a rider cares about.','A grouped, scannable spec table (Powertrain, Chassis & suspension, Dimensions & weight, Wheels & tires, Rider & safety, Compliance) in a precise technical register.'],
+  ['05 · Trust, compliance & the buying journey','The trust signals (shipping, warranty, assembly, order tracking, MSO/title) are compressed into a small icon strip, and the assembly/shipping reality isn\'t explained.','A numbered "from cart to garage" flow and a compliance band that turn those signals into a confident story — CARB-approved, CA-legal, MSO/title docs, warranty.'],
+  ['06 · Branding & polish','Generic layout and spacing read like a default theme, and small errors — including a copy typo, "What to Except" — undercut credibility.','A cohesive system — a performance display face (Saira), a technical mono register (JetBrains Mono), the client\'s Outfit kept for continuity, a disciplined red accent, the recurring velocity-line motif, corrected copy, and premium restrained motion.'],
+  ['07 · Motion & modernity','The current site is static and flat; nothing signals the speed and energy of the category.','Award-grade, restrained motion — momentum scroll, line-mask reveals, a pinned "cart to garage" sequence, magnetic CTAs — all fully reduced-motion safe and never blocking a price or CTA.'],
+];
+const dnBody=$('#dnBody');
+dnData.forEach(([t,prob,fix])=>{
+  const d=document.createElement('div');d.className='dn-item';
+  d.innerHTML=`<div class="dn-num">${t}</div><div class="dn-line prob"><span class="lbl">Problem</span><span>${prob}</span></div><div class="dn-line fix"><span class="lbl">Fix</span><span>${fix}</span></div>`;
+  dnBody.appendChild(d);
+});
+const dnBtn=$('#dnBtn'),dnBack=$('#dnBack'),dnPanel=$('#dnPanel');let dnFocus;
+function openDn(){dnFocus=document.activeElement;dnBack.classList.add('open');dnPanel.classList.add('open');dnPanel.setAttribute('aria-hidden','false');dnBtn.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';if(lenis)lenis.stop();$('#dnClose').focus();}
+function closeDn(){dnBack.classList.remove('open');dnPanel.classList.remove('open');dnPanel.setAttribute('aria-hidden','true');dnBtn.setAttribute('aria-expanded','false');document.body.style.overflow='';if(lenis)lenis.start();dnFocus&&dnFocus.focus();}
+dnBtn.addEventListener('click',openDn);dnClose.addEventListener('click',closeDn);dnBack.addEventListener('click',closeDn);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dnPanel.classList.contains('open'))closeDn();});
+$('#dnDoc').addEventListener('click',e=>{
+  e.preventDefault();closeDn();openDocView();
+});
+/* full-breakdown document view (can be re-pointed at an external doc URL later) */
+let docBuilt=false;
+function buildDocView(){
+  if(docBuilt)return;docBuilt=true;
+  const wrap=document.createElement('div');wrap.className='docview';wrap.id='docView';wrap.setAttribute('data-lenis-prevent','');wrap.setAttribute('role','dialog');wrap.setAttribute('aria-modal','true');wrap.setAttribute('aria-label','Full redesign breakdown');
+  let items='';
+  dnData.forEach(([t,prob,fix])=>{
+    items+=`<section class="dv-item"><h2>${t}</h2><p class="dv-prob"><span>The problem</span>${prob}</p><p class="dv-fix"><span>Our fix</span>${fix}</p></section>`;
+  });
+  wrap.innerHTML=`<div class="dv-inner">
+    <button class="dv-close" id="dvClose" aria-label="Close breakdown"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:22px;height:22px"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <span class="eyebrow" style="color:var(--muted)">Vertex Powersports · Redesign concept</span>
+    <h1>The full breakdown.</h1>
+    <p class="dv-lede">Seven problems we identified on the current storefront, and how this concept resolves each one. Prices and specifications shown in the mockup are illustrative.</p>
+    ${items}
+    <p class="dv-foot">Made by IT GEEKS</p>
+  </div>`;
+  document.body.appendChild(wrap);
+  $('#dvClose').addEventListener('click',closeDocView);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&wrap.classList.contains('open'))closeDocView();});
+}
+function openDocView(){buildDocView();const dv=$('#docView');dv.classList.add('open');dv.scrollTop=0;document.body.style.overflow='hidden';if(lenis)lenis.stop();$('#dvClose').focus();}
+function closeDocView(){$('#docView').classList.remove('open');document.body.style.overflow='';if(lenis)lenis.start();dnBtn.focus();}
+
+/* ===== one-time hint ===== */
+let hintShown=false;
+function positionHint(){const c=$('#bestTrack .card.live');const hint=$('#hint');if(!c)return;const r=c.getBoundingClientRect();hint.style.top=(window.scrollY+r.top-hint.offsetHeight-12)+'px';hint.style.left=Math.max(12,window.scrollX+r.left)+'px';}
+function showHint(){if(hintShown||RM)return;hintShown=true;const c=$('#bestTrack .card.live');if(!c)return;const hint=$('#hint');hint.style.position='absolute';positionHint();hint.classList.add('show');setTimeout(hideHint,6500);}
+function hideHint(){$('#hint').classList.remove('show');}
+$('#hintClose').addEventListener('click',hideHint);
+document.addEventListener('click',e=>{if(e.target.closest('.card.live'))hideHint();});
+
+/* ===== scroll to anchor ===== */
+document.addEventListener('click',e=>{const t=e.target.closest('[data-scroll]');if(t){e.preventDefault();const el=$(t.getAttribute('data-scroll'));if(el){const y=el.getBoundingClientRect().top+window.scrollY-80;if(lenis)lenis.scrollTo(y);else window.scrollTo({top:y,behavior:RM?'auto':'smooth'});}}});
+
+/* ===== magnetic ===== */
+function magnetic(el){
+  if(RM)return;
+  el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();const x=(e.clientX-r.left-r.width/2)*.25;const y=(e.clientY-r.top-r.height/2)*.35;el.style.transform=`translate(${Math.max(-6,Math.min(6,x))}px,${Math.max(-6,Math.min(6,y))}px)`;});
+  el.addEventListener('mouseleave',()=>{el.style.transform='';});
+}
+$$('[data-magnetic]').forEach(magnetic);
+
+
+/* ===== count up ===== */
+function countUp(el){const target=+el.dataset.count;if(RM||!window.gsap){el.textContent=target;return;}const o={v:0};gsap.to(o,{v:target,duration:1.4,ease:'power2.out',onUpdate:()=>el.textContent=Math.round(o.v)});}
+
+/* ===== carousel drag ===== */
+$$('.carousel-track').forEach(track=>{
+  let down=false,sx,sl;
+  track.addEventListener('mousedown',e=>{down=true;track.classList.add('dragging');sx=e.pageX;sl=track.scrollLeft;});
+  window.addEventListener('mouseup',()=>{down=false;track.classList.remove('dragging');});
+  track.addEventListener('mousemove',e=>{if(!down)return;e.preventDefault();track.scrollLeft=sl-(e.pageX-sx)*1.4;});
+});
+
+/* ===== LENIS + GSAP ===== */
+if(window.gsap&&window.ScrollTrigger)gsap.registerPlugin(ScrollTrigger);
+if(window.Lenis&&!RM){
+  lenis=new Lenis({lerp:.1,wheelMultiplier:1});
+  if(window.gsap){
+    lenis.on('scroll',ScrollTrigger?ScrollTrigger.update:()=>{});
+    gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+  }else{
+    const raf=t=>{lenis.raf(t);requestAnimationFrame(raf);};requestAnimationFrame(raf);
+  }
+}
+window.addEventListener('scroll',()=>onScroll(window.scrollY),{passive:true});
+if(lenis)lenis.on('scroll',({scroll})=>onScroll(scroll));
+onScroll(window.scrollY);
+
+/* ===== split text (word-level) ===== */
+function splitWords(el){
+  if(el.dataset.done)return;el.dataset.done=1;
+  const walk=n=>{const out=[];n.childNodes.forEach(c=>{
+    if(c.nodeType===3){c.textContent.split(/(\s+)/).forEach(w=>{if(w.trim()===''){out.push(document.createTextNode(w));}else{const s=document.createElement('span');s.className='rline';s.textContent=w;const wr=document.createElement('span');wr.className='rmask';wr.appendChild(s);out.push(wr);}});}
+    else if(c.nodeType===1){const clone=c.cloneNode(false);walk(c).forEach(x=>clone.appendChild(x));out.push(clone);}
+  });return out;};
+  const kids=walk(el);el.textContent='';kids.forEach(k=>el.appendChild(k));
+}
+
+/* ===== reveals ===== */
+function initReveals(scope){
+  if(!window.gsap||RM){$$('.anim,[data-split]',scope||document).forEach(e=>{e.style.opacity=1;e.style.transform='none';});$$('[data-count]').forEach(e=>e.textContent=e.dataset.count);return;}
+  scope=scope||document;
+  $$('[data-split]',scope).forEach(el=>{
+    if(el.closest('.hero'))return;
+    splitWords(el);const lines=$$('.rline',el);gsap.set(lines,{yPercent:110});
+    ScrollTrigger.create({trigger:el,start:'top 88%',once:true,onEnter:()=>gsap.to(lines,{yPercent:0,duration:.9,ease:'expo.out',stagger:.06})});
+  });
+  $$('.anim',scope).forEach(el=>{
+    if(el.dataset.rev||el.closest('.hero'))return;
+    if(!el.offsetParent){return;}
+    el.dataset.rev=1;
+    gsap.set(el,{opacity:0,y:28});
+    ScrollTrigger.create({trigger:el,start:'top 90%',once:true,onEnter:()=>gsap.to(el,{opacity:1,y:0,duration:.8,ease:'power3.out'})});
+  });
+  $$('[data-count]',scope).forEach(el=>{if(el.dataset.cd)return;el.dataset.cd=1;ScrollTrigger.create({trigger:el,start:'top 92%',once:true,onEnter:()=>countUp(el)});});
+  $$('[data-parallax]',scope).forEach(el=>{
+    const amt=parseFloat(el.dataset.parallax)*100;
+    gsap.to(el.querySelector('img')||el,{yPercent:amt,ease:'none',scrollTrigger:{trigger:el.closest('section')||el,start:'top bottom',end:'bottom top',scrub:true}});
+  });
+}
+
+/* ===== cart to garage scrub ===== */
+function initCtg(){
+  if(!window.gsap||RM||window.innerWidth<=820){$$('#ctgSteps .ctg-step').forEach(s=>s.classList.add('reached'));return;}
+  const steps=$$('#ctgSteps .ctg-step');const fill=$('#ctgPathFill');const dot=$('#ctgDot');const len=1000;
+  const st=ScrollTrigger.create({
+    trigger:'.ctg',start:'top 70%',end:'bottom 95%',scrub:.5,pin:false,
+    onUpdate:self=>{
+      const p=self.progress;
+      fill.style.strokeDashoffset=len*(1-p);
+      dot.setAttribute('cx',15+p*len);
+      steps.forEach((s,i)=>{s.classList.toggle('reached',p>=(i===0?.001:i/5-.03));});
+    }
+  });
+}
+
+/* hero entrance */
+function heroIntro(){
+  if(!window.gsap||RM){$$('.hero .anim,.hero [data-split]').forEach(e=>{e.style.opacity=1;e.style.transform='none';});return;}
+  const h1=$('#hero-h1');splitWords(h1);
+  const heroLines=$$('#hero-h1 .rline');
+  const others=['.hero-sub','.hero-cta','.hero-ribbon'].map(s=>$(s)).filter(Boolean);
+  gsap.set(heroLines,{yPercent:110});
+  gsap.set($('.hero-eyebrow'),{opacity:0,y:16});
+  gsap.set(others,{opacity:0,y:24});
+  const tl=gsap.timeline({delay:.15});
+  tl.from($('.hero-media img'),{scale:1.12,duration:1.6,ease:'power3.out'},0)
+    .to($('.hero-eyebrow'),{opacity:1,y:0,duration:.6,ease:'power2.out'},.2);
+  if(heroLines.length)tl.to(heroLines,{yPercent:0,duration:.95,ease:'expo.out',stagger:.05},.3);
+  tl.to(others,{opacity:1,y:0,duration:.7,ease:'power3.out',stagger:.12},.6);
+}
+
+window.addEventListener('load',()=>{
+  initReveals(document);initCtg();heroIntro();
+  ScrollTrigger&&ScrollTrigger.refresh();
+  setTimeout(showHint,1400);
+});
+window.addEventListener('resize',()=>{if(hintShown&&$('#hint').classList.contains('show'))positionHint();});
+</script>
+</body>
+</html>
